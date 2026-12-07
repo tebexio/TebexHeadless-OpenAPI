@@ -23,6 +23,8 @@ All URIs are relative to *https://headless.tebex.io/api/accounts/YOUR_PUBLIC_TOK
 | [**GetCommunityGoals**](HeadlessApi.md#getcommunitygoals) | **GET** /community-goals | Get the webstore&#39;s community goals. |
 | [**GetCustomPages**](HeadlessApi.md#getcustompages) | **GET** /pages | Get custom pages defined for the webstore. |
 | [**GetDynamicCategories**](HeadlessApi.md#getdynamiccategories) | **GET** /categories?includePackages&#x3D;1&amp;basketIdent&#x3D;{basketIdent} | Get Dynamic Categories |
+| [**GetMilestoneProgram**](HeadlessApi.md#getmilestoneprogram) | **GET** /milestones/program | Get the webstore&#39;s active Milestones program. |
+| [**GetMilestoneProgress**](HeadlessApi.md#getmilestoneprogress) | **GET** /baskets/{basketIdent}/milestones/progress | Get the basket player&#39;s Milestones progress. |
 | [**GetPackage**](HeadlessApi.md#getpackage) | **GET** /packages/{packageId} | Get package |
 | [**GetPackagesForBasket**](HeadlessApi.md#getpackagesforbasket) | **GET** /packages?basketIdent&#x3D;{basketIdent} | Get packages available for basket |
 | [**GetRecentPayments**](HeadlessApi.md#getrecentpayments) | **GET** /recent-payments | Get the webstore&#39;s recent payments. |
@@ -1783,6 +1785,188 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful response returns a list of category information. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="getmilestoneprogram"></a>
+# **GetMilestoneProgram**
+> MilestoneProgramResponse GetMilestoneProgram ()
+
+Get the webstore's active Milestones program.
+
+Milestones is the store's loyalty program: players earn points when they buy, and each points threshold they reach (a milestone) opens up rewards.  Returns the store's active program with every milestone and its rewards. No authentication is required, so it can be shown to visitors who have not logged in.  - Milestones are sorted by `point_threshold`, lowest first. - The earning fields and milestones are those of the configuration currently in effect. A change queued for the next period appears once that period starts. - Rewards whose package has been removed or disabled are left out. - If the store has no active program, this returns a 404.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using TebexHeadless.TebexHeadless;
+using TebexHeadless.Client;
+using TebexHeadless.Model;
+
+namespace Example
+{
+    public class GetMilestoneProgramExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://headless.tebex.io/api/accounts/YOUR_PUBLIC_TOKEN";
+            var apiInstance = new HeadlessApi(config);
+
+            try
+            {
+                // Get the webstore's active Milestones program.
+                MilestoneProgramResponse result = apiInstance.GetMilestoneProgram();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling HeadlessApi.GetMilestoneProgram: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the GetMilestoneProgramWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Get the webstore's active Milestones program.
+    ApiResponse<MilestoneProgramResponse> response = apiInstance.GetMilestoneProgramWithHttpInfo();
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling HeadlessApi.GetMilestoneProgramWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+### Return type
+
+[**MilestoneProgramResponse**](MilestoneProgramResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful response returns the active program. |  -  |
+| **404** | The store has no active Milestones program, or the webstore token is not recognised. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="getmilestoneprogress"></a>
+# **GetMilestoneProgress**
+> MilestoneProgressResponse GetMilestoneProgress (string basketIdent)
+
+Get the basket player's Milestones progress.
+
+Returns where the basket's player stands in the current period of the store's active Milestones program: their points, the milestone they hold, the next one, and every reward sorted into available, claimed or locked.  - The player is taken from the basket, so the basket needs a player first: authenticate it with `getBasketAuthUrl`, or create it with `username_id` using basic auth. Without one this returns a 401. - If the store has no active program, `data` is null. - All figures cover the current period and start again at the program's `next_period_start`. - A player with no purchases yet in the period is returned at 0 points. - Every reward in `program.milestones` appears in exactly one of `available_rewards`, `claimed_rewards` or `locked_rewards`:   - `locked_rewards`: the reward's milestone has not been reached.   - `claimed_rewards`: an `exclusive` reward the player has already bought this period (or holds in this basket), or a `free` or `discount` reward whose discounted purchase has been completed this period. `unlocked` rewards are never claimed.   - `available_rewards`: every other reward on a reached milestone.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using TebexHeadless.TebexHeadless;
+using TebexHeadless.Client;
+using TebexHeadless.Model;
+
+namespace Example
+{
+    public class GetMilestoneProgressExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://headless.tebex.io/api/accounts/YOUR_PUBLIC_TOKEN";
+            var apiInstance = new HeadlessApi(config);
+            var basketIdent = c00244-d2ac2e77418a55b25292a6bc7a719ad9c529ba2c;  // string | The basket identifier.
+
+            try
+            {
+                // Get the basket player's Milestones progress.
+                MilestoneProgressResponse result = apiInstance.GetMilestoneProgress(basketIdent);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling HeadlessApi.GetMilestoneProgress: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the GetMilestoneProgressWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Get the basket player's Milestones progress.
+    ApiResponse<MilestoneProgressResponse> response = apiInstance.GetMilestoneProgressWithHttpInfo(basketIdent);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling HeadlessApi.GetMilestoneProgressWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **basketIdent** | **string** | The basket identifier. |  |
+
+### Return type
+
+[**MilestoneProgressResponse**](MilestoneProgressResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful response returns the player&#39;s progress, or null when the store has no active program. |  -  |
+| **400** | The basket belongs to a different webstore. |  -  |
+| **401** | The basket has no player. Authenticate the basket with &#x60;getBasketAuthUrl&#x60; (or create it with &#x60;username_id&#x60; using basic auth) first. |  -  |
+| **404** | The basket or the webstore token is not recognised. |  -  |
+| **422** | The basket identifier is malformed. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

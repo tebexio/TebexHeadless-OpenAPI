@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **Packages** | Pointer to [**[]BasketPackage**](BasketPackage.md) |  | [optional] 
 **Custom** | Pointer to **map[string]interface{}** |  | [optional] 
 **Links** | Pointer to [**BasketLinks**](BasketLinks.md) |  | [optional] 
+**MilestoneSummary** | Pointer to [**BasketMilestoneSummary**](BasketMilestoneSummary.md) | Only returned by &#x60;getBasket&#x60;, when the basket has a player and the store has an active Milestones program. | [optional] 
 
 ## Methods
 
@@ -569,6 +570,31 @@ SetLinks sets Links field to given value.
 `func (o *Basket) HasLinks() bool`
 
 HasLinks returns a boolean if a field has been set.
+
+### GetMilestoneSummary
+
+`func (o *Basket) GetMilestoneSummary() BasketMilestoneSummary`
+
+GetMilestoneSummary returns the MilestoneSummary field if non-nil, zero value otherwise.
+
+### GetMilestoneSummaryOk
+
+`func (o *Basket) GetMilestoneSummaryOk() (*BasketMilestoneSummary, bool)`
+
+GetMilestoneSummaryOk returns a tuple with the MilestoneSummary field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMilestoneSummary
+
+`func (o *Basket) SetMilestoneSummary(v BasketMilestoneSummary)`
+
+SetMilestoneSummary sets MilestoneSummary field to given value.
+
+### HasMilestoneSummary
+
+`func (o *Basket) HasMilestoneSummary() bool`
+
+HasMilestoneSummary returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

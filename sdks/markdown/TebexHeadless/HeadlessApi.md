@@ -23,6 +23,8 @@ All URIs are relative to *https://headless.tebex.io/api/accounts/YOUR_PUBLIC_TOK
 | [**getCommunityGoals**](HeadlessApi.md#getCommunityGoals) | **GET** /community-goals | Get the webstore&#39;s community goals. |
 | [**getCustomPages**](HeadlessApi.md#getCustomPages) | **GET** /pages | Get custom pages defined for the webstore. |
 | [**getDynamicCategories**](HeadlessApi.md#getDynamicCategories) | **GET** /categories?includePackages&#x3D;1&amp;basketIdent&#x3D;{basketIdent} | Get Dynamic Categories |
+| [**getMilestoneProgram**](HeadlessApi.md#getMilestoneProgram) | **GET** /milestones/program | Get the webstore&#39;s active Milestones program. |
+| [**getMilestoneProgress**](HeadlessApi.md#getMilestoneProgress) | **GET** /baskets/{basketIdent}/milestones/progress | Get the basket player&#39;s Milestones progress. |
 | [**getPackage**](HeadlessApi.md#getPackage) | **GET** /packages/{packageId} | Get package |
 | [**getPackagesForBasket**](HeadlessApi.md#getPackagesForBasket) | **GET** /packages?basketIdent&#x3D;{basketIdent} | Get packages available for basket |
 | [**getRecentPayments**](HeadlessApi.md#getRecentPayments) | **GET** /recent-payments | Get the webstore&#39;s recent payments. |
@@ -535,6 +537,57 @@ Get Dynamic Categories
 ### Return type
 
 [**CategoryResponse**](../Models/CategoryResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+<a name="getMilestoneProgram"></a>
+# **getMilestoneProgram**
+> MilestoneProgramResponse getMilestoneProgram()
+
+Get the webstore&#39;s active Milestones program.
+
+    Milestones is the store&#39;s loyalty program: players earn points when they buy, and each points threshold they reach (a milestone) opens up rewards.  Returns the store&#39;s active program with every milestone and its rewards. No authentication is required, so it can be shown to visitors who have not logged in.  - Milestones are sorted by &#x60;point_threshold&#x60;, lowest first. - The earning fields and milestones are those of the configuration currently in effect. A change queued for the next period appears once that period starts. - Rewards whose package has been removed or disabled are left out. - If the store has no active program, this returns a 404.
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**MilestoneProgramResponse**](../Models/MilestoneProgramResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+<a name="getMilestoneProgress"></a>
+# **getMilestoneProgress**
+> MilestoneProgressResponse getMilestoneProgress(basketIdent)
+
+Get the basket player&#39;s Milestones progress.
+
+    Returns where the basket&#39;s player stands in the current period of the store&#39;s active Milestones program: their points, the milestone they hold, the next one, and every reward sorted into available, claimed or locked.  - The player is taken from the basket, so the basket needs a player first: authenticate it with &#x60;getBasketAuthUrl&#x60;, or create it with &#x60;username_id&#x60; using basic auth. Without one this returns a 401. - If the store has no active program, &#x60;data&#x60; is null. - All figures cover the current period and start again at the program&#39;s &#x60;next_period_start&#x60;. - A player with no purchases yet in the period is returned at 0 points. - Every reward in &#x60;program.milestones&#x60; appears in exactly one of &#x60;available_rewards&#x60;, &#x60;claimed_rewards&#x60; or &#x60;locked_rewards&#x60;:   - &#x60;locked_rewards&#x60;: the reward&#39;s milestone has not been reached.   - &#x60;claimed_rewards&#x60;: an &#x60;exclusive&#x60; reward the player has already bought this period (or holds in this basket), or a &#x60;free&#x60; or &#x60;discount&#x60; reward whose discounted purchase has been completed this period. &#x60;unlocked&#x60; rewards are never claimed.   - &#x60;available_rewards&#x60;: every other reward on a reached milestone.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **basketIdent** | **String**| The basket identifier. | [default to null] |
+
+### Return type
+
+[**MilestoneProgressResponse**](../Models/MilestoneProgressResponse.md)
 
 ### Authorization
 

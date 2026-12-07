@@ -23,6 +23,8 @@ Method | HTTP request | Description
 [**get_community_goals**](HeadlessApi.md#get_community_goals) | **GET** /community-goals | Get the webstore&#39;s community goals.
 [**get_custom_pages**](HeadlessApi.md#get_custom_pages) | **GET** /pages | Get custom pages defined for the webstore.
 [**get_dynamic_categories**](HeadlessApi.md#get_dynamic_categories) | **GET** /categories?includePackages&#x3D;1&amp;basketIdent&#x3D;{basketIdent} | Get Dynamic Categories
+[**get_milestone_program**](HeadlessApi.md#get_milestone_program) | **GET** /milestones/program | Get the webstore&#39;s active Milestones program.
+[**get_milestone_progress**](HeadlessApi.md#get_milestone_progress) | **GET** /baskets/{basketIdent}/milestones/progress | Get the basket player&#39;s Milestones progress.
 [**get_package**](HeadlessApi.md#get_package) | **GET** /packages/{packageId} | Get package
 [**get_packages_for_basket**](HeadlessApi.md#get_packages_for_basket) | **GET** /packages?basketIdent&#x3D;{basketIdent} | Get packages available for basket
 [**get_recent_payments**](HeadlessApi.md#get_recent_payments) | **GET** /recent-payments | Get the webstore&#39;s recent payments.
@@ -1391,6 +1393,143 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful response returns a list of category information. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_milestone_program**
+> MilestoneProgramResponse get_milestone_program()
+
+Get the webstore's active Milestones program.
+
+Milestones is the store's loyalty program: players earn points when they buy, and each points threshold they reach (a milestone) opens up rewards.  Returns the store's active program with every milestone and its rewards. No authentication is required, so it can be shown to visitors who have not logged in.  - Milestones are sorted by `point_threshold`, lowest first. - The earning fields and milestones are those of the configuration currently in effect. A change queued for the next period appears once that period starts. - Rewards whose package has been removed or disabled are left out. - If the store has no active program, this returns a 404.
+
+### Example
+
+
+```python
+import TebexHeadless
+from TebexHeadless.models.milestone_program_response import MilestoneProgramResponse
+from TebexHeadless.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://headless.tebex.io/api/accounts/YOUR_PUBLIC_TOKEN
+# See configuration.py for a list of all supported configuration parameters.
+configuration = TebexHeadless.Configuration(
+    host = "https://headless.tebex.io/api/accounts/YOUR_PUBLIC_TOKEN"
+)
+
+
+# Enter a context with an instance of the API client
+with TebexHeadless.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = TebexHeadless.HeadlessApi(api_client)
+
+    try:
+        # Get the webstore's active Milestones program.
+        api_response = api_instance.get_milestone_program()
+        print("The response of HeadlessApi->get_milestone_program:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HeadlessApi->get_milestone_program: %s\n" % e)
+```
+
+
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**MilestoneProgramResponse**](MilestoneProgramResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful response returns the active program. |  -  |
+**404** | The store has no active Milestones program, or the webstore token is not recognised. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_milestone_progress**
+> MilestoneProgressResponse get_milestone_progress(basket_ident)
+
+Get the basket player's Milestones progress.
+
+Returns where the basket's player stands in the current period of the store's active Milestones program: their points, the milestone they hold, the next one, and every reward sorted into available, claimed or locked.  - The player is taken from the basket, so the basket needs a player first: authenticate it with `getBasketAuthUrl`, or create it with `username_id` using basic auth. Without one this returns a 401. - If the store has no active program, `data` is null. - All figures cover the current period and start again at the program's `next_period_start`. - A player with no purchases yet in the period is returned at 0 points. - Every reward in `program.milestones` appears in exactly one of `available_rewards`, `claimed_rewards` or `locked_rewards`:   - `locked_rewards`: the reward's milestone has not been reached.   - `claimed_rewards`: an `exclusive` reward the player has already bought this period (or holds in this basket), or a `free` or `discount` reward whose discounted purchase has been completed this period. `unlocked` rewards are never claimed.   - `available_rewards`: every other reward on a reached milestone.
+
+### Example
+
+
+```python
+import TebexHeadless
+from TebexHeadless.models.milestone_progress_response import MilestoneProgressResponse
+from TebexHeadless.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://headless.tebex.io/api/accounts/YOUR_PUBLIC_TOKEN
+# See configuration.py for a list of all supported configuration parameters.
+configuration = TebexHeadless.Configuration(
+    host = "https://headless.tebex.io/api/accounts/YOUR_PUBLIC_TOKEN"
+)
+
+
+# Enter a context with an instance of the API client
+with TebexHeadless.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = TebexHeadless.HeadlessApi(api_client)
+    basket_ident = 'c00244-d2ac2e77418a55b25292a6bc7a719ad9c529ba2c' # str | The basket identifier.
+
+    try:
+        # Get the basket player's Milestones progress.
+        api_response = api_instance.get_milestone_progress(basket_ident)
+        print("The response of HeadlessApi->get_milestone_progress:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HeadlessApi->get_milestone_progress: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **basket_ident** | **str**| The basket identifier. | 
+
+### Return type
+
+[**MilestoneProgressResponse**](MilestoneProgressResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful response returns the player&#39;s progress, or null when the store has no active program. |  -  |
+**400** | The basket belongs to a different webstore. |  -  |
+**401** | The basket has no player. Authenticate the basket with &#x60;getBasketAuthUrl&#x60; (or create it with &#x60;username_id&#x60; using basic auth) first. |  -  |
+**404** | The basket or the webstore token is not recognised. |  -  |
+**422** | The basket identifier is malformed. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -3,7 +3,7 @@ Tebex Headless API
 
 The headless API is designed for implementing your own store frontend with the data of your store. You are able to call the Headless API directly from a web browser (such as within an SPA), from a backend server, or in-game GUIs.
 
-API version: 2.1.0
+API version: 2.2.0
 Contact: tebex-integrations@overwolf.com
 */
 
@@ -20,6 +20,16 @@ var _ MappedNullable = &CreateBasketRequest{}
 
 // CreateBasketRequest struct for CreateBasketRequest
 type CreateBasketRequest struct {
+	// The username of the player the basket is being created for.
+	Username *string `json:"username,omitempty"`
+	// The platform ID of the player the basket is being created for. Requires basic authentication (private key).
+	UsernameId *string `json:"username_id,omitempty"`
+	// The email address to associate with the basket.
+	Email *string `json:"email,omitempty"`
+	// If true, the user will not be able to change the email address during checkout.
+	EmailImmutable *bool `json:"email_immutable,omitempty"`
+	// The IP address of the user the basket is being created for. Must be a valid IPv4 or IPv6 address. Requires basic authentication (private key).
+	IpAddress *string `json:"ip_address,omitempty"`
 	// A URL the user can return to when checkout is completed.
 	CompleteUrl *string `json:"complete_url,omitempty"`
 	// A URL the user can return to when cancelling checkout.
@@ -45,6 +55,166 @@ func NewCreateBasketRequest() *CreateBasketRequest {
 func NewCreateBasketRequestWithDefaults() *CreateBasketRequest {
 	this := CreateBasketRequest{}
 	return &this
+}
+
+// GetUsername returns the Username field value if set, zero value otherwise.
+func (o *CreateBasketRequest) GetUsername() string {
+	if o == nil || IsNil(o.Username) {
+		var ret string
+		return ret
+	}
+	return *o.Username
+}
+
+// GetUsernameOk returns a tuple with the Username field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBasketRequest) GetUsernameOk() (*string, bool) {
+	if o == nil || IsNil(o.Username) {
+		return nil, false
+	}
+	return o.Username, true
+}
+
+// HasUsername returns a boolean if a field has been set.
+func (o *CreateBasketRequest) HasUsername() bool {
+	if o != nil && !IsNil(o.Username) {
+		return true
+	}
+
+	return false
+}
+
+// SetUsername gets a reference to the given string and assigns it to the Username field.
+func (o *CreateBasketRequest) SetUsername(v string) {
+	o.Username = &v
+}
+
+// GetUsernameId returns the UsernameId field value if set, zero value otherwise.
+func (o *CreateBasketRequest) GetUsernameId() string {
+	if o == nil || IsNil(o.UsernameId) {
+		var ret string
+		return ret
+	}
+	return *o.UsernameId
+}
+
+// GetUsernameIdOk returns a tuple with the UsernameId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBasketRequest) GetUsernameIdOk() (*string, bool) {
+	if o == nil || IsNil(o.UsernameId) {
+		return nil, false
+	}
+	return o.UsernameId, true
+}
+
+// HasUsernameId returns a boolean if a field has been set.
+func (o *CreateBasketRequest) HasUsernameId() bool {
+	if o != nil && !IsNil(o.UsernameId) {
+		return true
+	}
+
+	return false
+}
+
+// SetUsernameId gets a reference to the given string and assigns it to the UsernameId field.
+func (o *CreateBasketRequest) SetUsernameId(v string) {
+	o.UsernameId = &v
+}
+
+// GetEmail returns the Email field value if set, zero value otherwise.
+func (o *CreateBasketRequest) GetEmail() string {
+	if o == nil || IsNil(o.Email) {
+		var ret string
+		return ret
+	}
+	return *o.Email
+}
+
+// GetEmailOk returns a tuple with the Email field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBasketRequest) GetEmailOk() (*string, bool) {
+	if o == nil || IsNil(o.Email) {
+		return nil, false
+	}
+	return o.Email, true
+}
+
+// HasEmail returns a boolean if a field has been set.
+func (o *CreateBasketRequest) HasEmail() bool {
+	if o != nil && !IsNil(o.Email) {
+		return true
+	}
+
+	return false
+}
+
+// SetEmail gets a reference to the given string and assigns it to the Email field.
+func (o *CreateBasketRequest) SetEmail(v string) {
+	o.Email = &v
+}
+
+// GetEmailImmutable returns the EmailImmutable field value if set, zero value otherwise.
+func (o *CreateBasketRequest) GetEmailImmutable() bool {
+	if o == nil || IsNil(o.EmailImmutable) {
+		var ret bool
+		return ret
+	}
+	return *o.EmailImmutable
+}
+
+// GetEmailImmutableOk returns a tuple with the EmailImmutable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBasketRequest) GetEmailImmutableOk() (*bool, bool) {
+	if o == nil || IsNil(o.EmailImmutable) {
+		return nil, false
+	}
+	return o.EmailImmutable, true
+}
+
+// HasEmailImmutable returns a boolean if a field has been set.
+func (o *CreateBasketRequest) HasEmailImmutable() bool {
+	if o != nil && !IsNil(o.EmailImmutable) {
+		return true
+	}
+
+	return false
+}
+
+// SetEmailImmutable gets a reference to the given bool and assigns it to the EmailImmutable field.
+func (o *CreateBasketRequest) SetEmailImmutable(v bool) {
+	o.EmailImmutable = &v
+}
+
+// GetIpAddress returns the IpAddress field value if set, zero value otherwise.
+func (o *CreateBasketRequest) GetIpAddress() string {
+	if o == nil || IsNil(o.IpAddress) {
+		var ret string
+		return ret
+	}
+	return *o.IpAddress
+}
+
+// GetIpAddressOk returns a tuple with the IpAddress field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBasketRequest) GetIpAddressOk() (*string, bool) {
+	if o == nil || IsNil(o.IpAddress) {
+		return nil, false
+	}
+	return o.IpAddress, true
+}
+
+// HasIpAddress returns a boolean if a field has been set.
+func (o *CreateBasketRequest) HasIpAddress() bool {
+	if o != nil && !IsNil(o.IpAddress) {
+		return true
+	}
+
+	return false
+}
+
+// SetIpAddress gets a reference to the given string and assigns it to the IpAddress field.
+func (o *CreateBasketRequest) SetIpAddress(v string) {
+	o.IpAddress = &v
 }
 
 // GetCompleteUrl returns the CompleteUrl field value if set, zero value otherwise.
@@ -176,7 +346,7 @@ func (o *CreateBasketRequest) SetCompleteAutoRedirect(v bool) {
 }
 
 func (o CreateBasketRequest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -185,6 +355,21 @@ func (o CreateBasketRequest) MarshalJSON() ([]byte, error) {
 
 func (o CreateBasketRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Username) {
+		toSerialize["username"] = o.Username
+	}
+	if !IsNil(o.UsernameId) {
+		toSerialize["username_id"] = o.UsernameId
+	}
+	if !IsNil(o.Email) {
+		toSerialize["email"] = o.Email
+	}
+	if !IsNil(o.EmailImmutable) {
+		toSerialize["email_immutable"] = o.EmailImmutable
+	}
+	if !IsNil(o.IpAddress) {
+		toSerialize["ip_address"] = o.IpAddress
+	}
 	if !IsNil(o.CompleteUrl) {
 		toSerialize["complete_url"] = o.CompleteUrl
 	}
@@ -235,3 +420,5 @@ func (v *NullableCreateBasketRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

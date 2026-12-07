@@ -14,6 +14,7 @@ model/applyGiftCard200Response.ts
 model/basket.ts
 model/basketAuthResponseInner.ts
 model/basketLinks.ts
+model/basketMilestoneSummary.ts
 model/basketPackage.ts
 model/basketPackageInBasket.ts
 model/basketResponse.ts
@@ -37,6 +38,12 @@ model/featuredPackageModule.ts
 model/giftCard.ts
 model/giftcardBalanceData.ts
 model/giftcardBalanceModule.ts
+model/milestone.ts
+model/milestoneProgram.ts
+model/milestoneProgramResponse.ts
+model/milestoneProgress.ts
+model/milestoneProgressResponse.ts
+model/milestoneReward.ts
 model/models.ts
 model/module.ts
 model/moduleBase.ts

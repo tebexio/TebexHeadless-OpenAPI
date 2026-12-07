@@ -1,8 +1,8 @@
 # openapi-java-client
 
 Tebex Headless API
-- API version: 2.1.0
-  - Build date: 2026-10-14T12:55:20.653169505-05:00[America/Chicago]
+- API version: 2.2.0
+  - Build date: 2026-12-07T07:58:10.614142869-06:00[America/Chicago]
   - Generator version: 7.5.0
 
 The headless API is designed for implementing your own store frontend with the data of your store. You are able to call the Headless API directly from a web browser (such as within an SPA), from a backend server, or in-game GUIs.
@@ -41,7 +41,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>org.openapitools</groupId>
   <artifactId>openapi-java-client</artifactId>
-  <version>2.1.0</version>
+  <version>2.2.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -57,7 +57,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "org.openapitools:openapi-java-client:2.1.0"
+     implementation "org.openapitools:openapi-java-client:2.2.0"
   }
 ```
 
@@ -71,7 +71,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-* `target/openapi-java-client-2.1.0.jar`
+* `target/openapi-java-client-2.2.0.jar`
 * `target/lib/*.jar`
 
 ## Getting Started
@@ -138,6 +138,8 @@ Class | Method | HTTP request | Description
 *HeadlessApi* | [**getCommunityGoals**](docs/HeadlessApi.md#getCommunityGoals) | **GET** /community-goals | Get the webstore&#39;s community goals.
 *HeadlessApi* | [**getCustomPages**](docs/HeadlessApi.md#getCustomPages) | **GET** /pages | Get custom pages defined for the webstore.
 *HeadlessApi* | [**getDynamicCategories**](docs/HeadlessApi.md#getDynamicCategories) | **GET** /categories?includePackages&#x3D;1&amp;basketIdent&#x3D;{basketIdent} | Get Dynamic Categories
+*HeadlessApi* | [**getMilestoneProgram**](docs/HeadlessApi.md#getMilestoneProgram) | **GET** /milestones/program | Get the webstore&#39;s active Milestones program.
+*HeadlessApi* | [**getMilestoneProgress**](docs/HeadlessApi.md#getMilestoneProgress) | **GET** /baskets/{basketIdent}/milestones/progress | Get the basket player&#39;s Milestones progress.
 *HeadlessApi* | [**getPackage**](docs/HeadlessApi.md#getPackage) | **GET** /packages/{packageId} | Get package
 *HeadlessApi* | [**getPackagesForBasket**](docs/HeadlessApi.md#getPackagesForBasket) | **GET** /packages?basketIdent&#x3D;{basketIdent} | Get packages available for basket
 *HeadlessApi* | [**getRecentPayments**](docs/HeadlessApi.md#getRecentPayments) | **GET** /recent-payments | Get the webstore&#39;s recent payments.
@@ -163,6 +165,7 @@ Class | Method | HTTP request | Description
  - [Basket](docs/Basket.md)
  - [BasketAuthResponseInner](docs/BasketAuthResponseInner.md)
  - [BasketLinks](docs/BasketLinks.md)
+ - [BasketMilestoneSummary](docs/BasketMilestoneSummary.md)
  - [BasketPackage](docs/BasketPackage.md)
  - [BasketPackageInBasket](docs/BasketPackageInBasket.md)
  - [BasketResponse](docs/BasketResponse.md)
@@ -186,6 +189,12 @@ Class | Method | HTTP request | Description
  - [GiftCard](docs/GiftCard.md)
  - [GiftcardBalanceData](docs/GiftcardBalanceData.md)
  - [GiftcardBalanceModule](docs/GiftcardBalanceModule.md)
+ - [Milestone](docs/Milestone.md)
+ - [MilestoneProgram](docs/MilestoneProgram.md)
+ - [MilestoneProgramResponse](docs/MilestoneProgramResponse.md)
+ - [MilestoneProgress](docs/MilestoneProgress.md)
+ - [MilestoneProgressResponse](docs/MilestoneProgressResponse.md)
+ - [MilestoneReward](docs/MilestoneReward.md)
  - [ModelPackage](docs/ModelPackage.md)
  - [Module](docs/Module.md)
  - [ModuleBase](docs/ModuleBase.md)
