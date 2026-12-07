@@ -3,7 +3,7 @@ Tebex Headless API
 
 The headless API is designed for implementing your own store frontend with the data of your store. You are able to call the Headless API directly from a web browser (such as within an SPA), from a backend server, or in-game GUIs.
 
-API version: 2.1.0
+API version: 2.2.0
 Contact: tebex-integrations@overwolf.com
 */
 
@@ -22,35 +22,40 @@ var _ MappedNullable = &Package{}
 // Package struct for Package
 type Package struct {
 	// The package's numeric ID. For external packages this is synthetic; use `ident` instead.
-	Id          *int32           `json:"id,omitempty"`
-	Name        *string          `json:"name,omitempty"`
-	Description *string          `json:"description,omitempty"`
-	Image       *string          `json:"image,omitempty"`
-	Type        *string          `json:"type,omitempty"`
-	Category    *PackageCategory `json:"category,omitempty"`
-	BasePrice   *float32         `json:"base_price,omitempty"`
-	SalesTax    *float32         `json:"sales_tax,omitempty"`
-	TotalPrice  *float32         `json:"total_price,omitempty"`
-	Currency    *string          `json:"currency,omitempty"`
+	Id *int32 `json:"id,omitempty"`
+	Name *string `json:"name,omitempty"`
+	Description *string `json:"description,omitempty"`
+	Image *string `json:"image,omitempty"`
+	Type *string `json:"type,omitempty"`
+	Category *PackageCategory `json:"category,omitempty"`
+	BasePrice *float32 `json:"base_price,omitempty"`
+	SalesTax *float32 `json:"sales_tax,omitempty"`
+	TotalPrice *float32 `json:"total_price,omitempty"`
+	Currency *string `json:"currency,omitempty"`
 	// If this package is part of a tiered category, this is the difference on upgrade pricing from the current active tier.
-	ProratePrice    *float32               `json:"prorate_price,omitempty"`
-	Discount        *float32               `json:"discount,omitempty"`
-	DisableQuantity *bool                  `json:"disable_quantity,omitempty"`
-	DisableGifting  *bool                  `json:"disable_gifting,omitempty"`
-	ExpirationDate  *time.Time             `json:"expiration_date,omitempty"`
-	Media           []PackageMedia         `json:"media,omitempty"`
-	Order           *int32                 `json:"order,omitempty"`
-	Slug            *string                `json:"slug,omitempty"`
-	UserLimit       *int32                 `json:"user_limit,omitempty"`
+	ProratePrice *float32 `json:"prorate_price,omitempty"`
+	Discount *float32 `json:"discount,omitempty"`
+	DisableQuantity *bool `json:"disable_quantity,omitempty"`
+	DisableGifting *bool `json:"disable_gifting,omitempty"`
+	ExpirationDate *time.Time `json:"expiration_date,omitempty"`
+	Media []PackageMedia `json:"media,omitempty"`
+	Order *int32 `json:"order,omitempty"`
+	Slug *string `json:"slug,omitempty"`
+	UserLimit *int32 `json:"user_limit,omitempty"`
 	CreatorMetaData map[string]interface{} `json:"creator_meta_data,omitempty"`
-	Options         []string               `json:"options,omitempty"`
-	Variables       []string               `json:"variables,omitempty"`
-	CreatedAt       *time.Time             `json:"created_at,omitempty"`
-	UpdatedAt       *time.Time             `json:"updated_at,omitempty"`
+	Options []string `json:"options,omitempty"`
+	Variables []string `json:"variables,omitempty"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 	// The package's string identifier, returned on every package (standard, dynamic and external). Treat it as an opaque string: store it and send it back as-is to `getPackage` and `addBasketPackage`; don't build or parse it.  It has the form `{prefix}_{categoryId}_{id}`, where `prefix` is `pkg` (standard), `dyn` (dynamic, numeric id) or `ext` (external, e.g. `ext_10_{asset-uuid}` for INTRACT, with the provider's identifier URL-encoded).
 	Ident *string `json:"ident,omitempty"`
-	// The package's VIP status. Only `null` has been observed so far, so the non-null type is unconfirmed.
-	VipStatus *string `json:"vip_status,omitempty"`
+	// The package's state in the store's Milestones program for the requesting player. Null when the package is not a reward in the active program (or there is no active program). Not returned on dynamic or external packages.  - `locked`: the player has not reached the reward's milestone. A locked `exclusive` or `unlocked` reward can't be added to the basket; a locked `free` or `discount` reward can, at its regular price. - `available`: the milestone is reached and the reward can be used. - `claimed`: an `exclusive` reward already bought this period or held in this basket (can't be added again), or a `free` or `discount` reward whose discounted purchase is complete this period (can be added again at its regular price).  Without an authenticated basket the player is treated as having no milestones.
+	MilestoneStatus NullableString `json:"milestone_status,omitempty"`
+	// Deprecated alias of `milestone_status`, always the same value. Use `milestone_status`.
+	// Deprecated
+	VipStatus NullableString `json:"vip_status,omitempty"`
+	// Whether the player can buy this package. Only returned when it has been worked out: when the request sets `purchasability=true` together with `basketIdent`, or when a Milestones reward blocks the package.  - False for a locked or claimed `exclusive` reward and a locked `unlocked` reward. - With `purchasability=true`, also false for any other package whose `milestone_status` is `locked` or `claimed`, and (for an authenticated basket) when the player's purchase limits rule it out.
+	Purchasable *bool `json:"purchasable,omitempty"`
 }
 
 // NewPackage instantiates a new Package object
@@ -870,40 +875,127 @@ func (o *Package) SetIdent(v string) {
 	o.Ident = &v
 }
 
-// GetVipStatus returns the VipStatus field value if set, zero value otherwise.
-func (o *Package) GetVipStatus() string {
-	if o == nil || IsNil(o.VipStatus) {
+// GetMilestoneStatus returns the MilestoneStatus field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Package) GetMilestoneStatus() string {
+	if o == nil || IsNil(o.MilestoneStatus.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.VipStatus
+	return *o.MilestoneStatus.Get()
 }
 
-// GetVipStatusOk returns a tuple with the VipStatus field value if set, nil otherwise
+// GetMilestoneStatusOk returns a tuple with the MilestoneStatus field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Package) GetVipStatusOk() (*string, bool) {
-	if o == nil || IsNil(o.VipStatus) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Package) GetMilestoneStatusOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.VipStatus, true
+	return o.MilestoneStatus.Get(), o.MilestoneStatus.IsSet()
 }
 
-// HasVipStatus returns a boolean if a field has been set.
-func (o *Package) HasVipStatus() bool {
-	if o != nil && !IsNil(o.VipStatus) {
+// HasMilestoneStatus returns a boolean if a field has been set.
+func (o *Package) HasMilestoneStatus() bool {
+	if o != nil && o.MilestoneStatus.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetVipStatus gets a reference to the given string and assigns it to the VipStatus field.
+// SetMilestoneStatus gets a reference to the given NullableString and assigns it to the MilestoneStatus field.
+func (o *Package) SetMilestoneStatus(v string) {
+	o.MilestoneStatus.Set(&v)
+}
+// SetMilestoneStatusNil sets the value for MilestoneStatus to be an explicit nil
+func (o *Package) SetMilestoneStatusNil() {
+	o.MilestoneStatus.Set(nil)
+}
+
+// UnsetMilestoneStatus ensures that no value is present for MilestoneStatus, not even an explicit nil
+func (o *Package) UnsetMilestoneStatus() {
+	o.MilestoneStatus.Unset()
+}
+
+// GetVipStatus returns the VipStatus field value if set, zero value otherwise (both if not set or set to explicit null).
+// Deprecated
+func (o *Package) GetVipStatus() string {
+	if o == nil || IsNil(o.VipStatus.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.VipStatus.Get()
+}
+
+// GetVipStatusOk returns a tuple with the VipStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+// Deprecated
+func (o *Package) GetVipStatusOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.VipStatus.Get(), o.VipStatus.IsSet()
+}
+
+// HasVipStatus returns a boolean if a field has been set.
+func (o *Package) HasVipStatus() bool {
+	if o != nil && o.VipStatus.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVipStatus gets a reference to the given NullableString and assigns it to the VipStatus field.
+// Deprecated
 func (o *Package) SetVipStatus(v string) {
-	o.VipStatus = &v
+	o.VipStatus.Set(&v)
+}
+// SetVipStatusNil sets the value for VipStatus to be an explicit nil
+func (o *Package) SetVipStatusNil() {
+	o.VipStatus.Set(nil)
+}
+
+// UnsetVipStatus ensures that no value is present for VipStatus, not even an explicit nil
+func (o *Package) UnsetVipStatus() {
+	o.VipStatus.Unset()
+}
+
+// GetPurchasable returns the Purchasable field value if set, zero value otherwise.
+func (o *Package) GetPurchasable() bool {
+	if o == nil || IsNil(o.Purchasable) {
+		var ret bool
+		return ret
+	}
+	return *o.Purchasable
+}
+
+// GetPurchasableOk returns a tuple with the Purchasable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Package) GetPurchasableOk() (*bool, bool) {
+	if o == nil || IsNil(o.Purchasable) {
+		return nil, false
+	}
+	return o.Purchasable, true
+}
+
+// HasPurchasable returns a boolean if a field has been set.
+func (o *Package) HasPurchasable() bool {
+	if o != nil && !IsNil(o.Purchasable) {
+		return true
+	}
+
+	return false
+}
+
+// SetPurchasable gets a reference to the given bool and assigns it to the Purchasable field.
+func (o *Package) SetPurchasable(v bool) {
+	o.Purchasable = &v
 }
 
 func (o Package) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -987,8 +1079,14 @@ func (o Package) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Ident) {
 		toSerialize["ident"] = o.Ident
 	}
-	if !IsNil(o.VipStatus) {
-		toSerialize["vip_status"] = o.VipStatus
+	if o.MilestoneStatus.IsSet() {
+		toSerialize["milestone_status"] = o.MilestoneStatus.Get()
+	}
+	if o.VipStatus.IsSet() {
+		toSerialize["vip_status"] = o.VipStatus.Get()
+	}
+	if !IsNil(o.Purchasable) {
+		toSerialize["purchasable"] = o.Purchasable
 	}
 	return toSerialize, nil
 }
@@ -1028,3 +1126,5 @@ func (v *NullablePackage) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

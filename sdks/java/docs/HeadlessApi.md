@@ -23,6 +23,8 @@ All URIs are relative to *https://headless.tebex.io/api/accounts/YOUR_PUBLIC_TOK
 | [**getCommunityGoals**](HeadlessApi.md#getCommunityGoals) | **GET** /community-goals | Get the webstore&#39;s community goals. |
 | [**getCustomPages**](HeadlessApi.md#getCustomPages) | **GET** /pages | Get custom pages defined for the webstore. |
 | [**getDynamicCategories**](HeadlessApi.md#getDynamicCategories) | **GET** /categories?includePackages&#x3D;1&amp;basketIdent&#x3D;{basketIdent} | Get Dynamic Categories |
+| [**getMilestoneProgram**](HeadlessApi.md#getMilestoneProgram) | **GET** /milestones/program | Get the webstore&#39;s active Milestones program. |
+| [**getMilestoneProgress**](HeadlessApi.md#getMilestoneProgress) | **GET** /baskets/{basketIdent}/milestones/progress | Get the basket player&#39;s Milestones progress. |
 | [**getPackage**](HeadlessApi.md#getPackage) | **GET** /packages/{packageId} | Get package |
 | [**getPackagesForBasket**](HeadlessApi.md#getPackagesForBasket) | **GET** /packages?basketIdent&#x3D;{basketIdent} | Get packages available for basket |
 | [**getRecentPayments**](HeadlessApi.md#getRecentPayments) | **GET** /recent-payments | Get the webstore&#39;s recent payments. |
@@ -1249,6 +1251,131 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful response returns a list of category information. |  -  |
+
+<a id="getMilestoneProgram"></a>
+# **getMilestoneProgram**
+> MilestoneProgramResponse getMilestoneProgram()
+
+Get the webstore&#39;s active Milestones program.
+
+Milestones is the store&#39;s loyalty program: players earn points when they buy, and each points threshold they reach (a milestone) opens up rewards.  Returns the store&#39;s active program with every milestone and its rewards. No authentication is required, so it can be shown to visitors who have not logged in.  - Milestones are sorted by &#x60;point_threshold&#x60;, lowest first. - The earning fields and milestones are those of the configuration currently in effect. A change queued for the next period appears once that period starts. - Rewards whose package has been removed or disabled are left out. - If the store has no active program, this returns a 404.
+
+### Example
+```java
+// Import classes:
+import TebexHeadless.ApiClient;
+import TebexHeadless.ApiException;
+import TebexHeadless.Configuration;
+import TebexHeadless.models.*;
+import TebexHeadless.HeadlessApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://headless.tebex.io/api/accounts/YOUR_PUBLIC_TOKEN");
+
+    HeadlessApi apiInstance = new HeadlessApi(defaultClient);
+    try {
+      MilestoneProgramResponse result = apiInstance.getMilestoneProgram();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling HeadlessApi#getMilestoneProgram");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**MilestoneProgramResponse**](MilestoneProgramResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful response returns the active program. |  -  |
+| **404** | The store has no active Milestones program, or the webstore token is not recognised. |  -  |
+
+<a id="getMilestoneProgress"></a>
+# **getMilestoneProgress**
+> MilestoneProgressResponse getMilestoneProgress(basketIdent)
+
+Get the basket player&#39;s Milestones progress.
+
+Returns where the basket&#39;s player stands in the current period of the store&#39;s active Milestones program: their points, the milestone they hold, the next one, and every reward sorted into available, claimed or locked.  - The player is taken from the basket, so the basket needs a player first: authenticate it with &#x60;getBasketAuthUrl&#x60;, or create it with &#x60;username_id&#x60; using basic auth. Without one this returns a 401. - If the store has no active program, &#x60;data&#x60; is null. - All figures cover the current period and start again at the program&#39;s &#x60;next_period_start&#x60;. - A player with no purchases yet in the period is returned at 0 points. - Every reward in &#x60;program.milestones&#x60; appears in exactly one of &#x60;available_rewards&#x60;, &#x60;claimed_rewards&#x60; or &#x60;locked_rewards&#x60;:   - &#x60;locked_rewards&#x60;: the reward&#39;s milestone has not been reached.   - &#x60;claimed_rewards&#x60;: an &#x60;exclusive&#x60; reward the player has already bought this period (or holds in this basket), or a &#x60;free&#x60; or &#x60;discount&#x60; reward whose discounted purchase has been completed this period. &#x60;unlocked&#x60; rewards are never claimed.   - &#x60;available_rewards&#x60;: every other reward on a reached milestone.
+
+### Example
+```java
+// Import classes:
+import TebexHeadless.ApiClient;
+import TebexHeadless.ApiException;
+import TebexHeadless.Configuration;
+import TebexHeadless.models.*;
+import TebexHeadless.HeadlessApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://headless.tebex.io/api/accounts/YOUR_PUBLIC_TOKEN");
+
+    HeadlessApi apiInstance = new HeadlessApi(defaultClient);
+    String basketIdent = "c00244-d2ac2e77418a55b25292a6bc7a719ad9c529ba2c"; // String | The basket identifier.
+    try {
+      MilestoneProgressResponse result = apiInstance.getMilestoneProgress(basketIdent);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling HeadlessApi#getMilestoneProgress");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **basketIdent** | **String**| The basket identifier. | |
+
+### Return type
+
+[**MilestoneProgressResponse**](MilestoneProgressResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful response returns the player&#39;s progress, or null when the store has no active program. |  -  |
+| **400** | The basket belongs to a different webstore. |  -  |
+| **401** | The basket has no player. Authenticate the basket with &#x60;getBasketAuthUrl&#x60; (or create it with &#x60;username_id&#x60; using basic auth) first. |  -  |
+| **404** | The basket or the webstore token is not recognised. |  -  |
+| **422** | The basket identifier is malformed. |  -  |
 
 <a id="getPackage"></a>
 # **getPackage**

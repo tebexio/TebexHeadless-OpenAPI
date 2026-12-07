@@ -33,6 +33,12 @@ func BuildRegistry() map[string]SdkOperation {
 		{"getTopCustomer", Spec{"GET", "/accounts/{token}/top-customers", TebexHeadless.TopCustomer{}}, getTopCustomer},
 		{"getCommunityGoals", Spec{"GET", "/accounts/{token}/community-goals", TebexHeadless.CommunityGoal{}}, getCommunityGoals},
 		{"getCommunityGoal", Spec{"GET", "/accounts/{token}/community-goals/{communityGoalId}", TebexHeadless.CommunityGoal{}}, getCommunityGoal},
+		// The Milestones operations' status depends on store state (404 with no active
+		// program, 401 for an unauthenticated basket), so they are not in
+		// e2e_config.json's order; the shape and state checks live in
+		// milestones_test.go (MILESTONE_*).
+		{"getMilestoneProgram", Spec{"GET", "/accounts/{token}/milestones/program", TebexHeadless.MilestoneProgram{}}, getMilestoneProgram},
+		{"getMilestoneProgress", Spec{"GET", "/accounts/{token}/baskets/{basketIdent}/milestones/progress", TebexHeadless.MilestoneProgress{}}, getMilestoneProgress},
 
 		// ---- Mutating (POST/PUT/PATCH) ----
 		{"createBasket", Spec{"POST", "/accounts/{token}/baskets", TebexHeadless.Basket{}}, createBasket},

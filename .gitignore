@@ -8,3 +8,6 @@ openapitools.json
 traceability_matrix*
 
 .changelog/
+
+# Live test credentials; copy e2e_config.example.json and fill in
+test/src/tebex-go-test/e2e_config.json

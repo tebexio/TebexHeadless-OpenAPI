@@ -23,6 +23,8 @@ All URIs are relative to https://headless.tebex.io/api/accounts/YOUR_PUBLIC_TOKE
 | [**getCommunityGoals()**](HeadlessApi.md#getCommunityGoals) | **GET** /community-goals | Get the webstore&#39;s community goals. |
 | [**getCustomPages()**](HeadlessApi.md#getCustomPages) | **GET** /pages | Get custom pages defined for the webstore. |
 | [**getDynamicCategories()**](HeadlessApi.md#getDynamicCategories) | **GET** /categories?includePackages&#x3D;1&amp;basketIdent&#x3D;{basketIdent} | Get Dynamic Categories |
+| [**getMilestoneProgram()**](HeadlessApi.md#getMilestoneProgram) | **GET** /milestones/program | Get the webstore&#39;s active Milestones program. |
+| [**getMilestoneProgress()**](HeadlessApi.md#getMilestoneProgress) | **GET** /baskets/{basketIdent}/milestones/progress | Get the basket player&#39;s Milestones progress. |
 | [**getPackage()**](HeadlessApi.md#getPackage) | **GET** /packages/{packageId} | Get package |
 | [**getPackagesForBasket()**](HeadlessApi.md#getPackagesForBasket) | **GET** /packages?basketIdent&#x3D;{basketIdent} | Get packages available for basket |
 | [**getRecentPayments()**](HeadlessApi.md#getRecentPayments) | **GET** /recent-payments | Get the webstore&#39;s recent payments. |
@@ -1119,6 +1121,115 @@ try {
 ### Return type
 
 [**\TebexHeadless\Model\CategoryResponse**](../Model/CategoryResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getMilestoneProgram()`
+
+```php
+getMilestoneProgram(): \TebexHeadless\Model\MilestoneProgramResponse
+```
+
+Get the webstore's active Milestones program.
+
+Milestones is the store's loyalty program: players earn points when they buy, and each points threshold they reach (a milestone) opens up rewards.  Returns the store's active program with every milestone and its rewards. No authentication is required, so it can be shown to visitors who have not logged in.  - Milestones are sorted by `point_threshold`, lowest first. - The earning fields and milestones are those of the configuration currently in effect. A change queued for the next period appears once that period starts. - Rewards whose package has been removed or disabled are left out. - If the store has no active program, this returns a 404.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new TebexHeadless\Api\HeadlessApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+
+try {
+    $result = $apiInstance->getMilestoneProgram();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HeadlessApi->getMilestoneProgram: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\TebexHeadless\Model\MilestoneProgramResponse**](../Model/MilestoneProgramResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getMilestoneProgress()`
+
+```php
+getMilestoneProgress($basket_ident): \TebexHeadless\Model\MilestoneProgressResponse
+```
+
+Get the basket player's Milestones progress.
+
+Returns where the basket's player stands in the current period of the store's active Milestones program: their points, the milestone they hold, the next one, and every reward sorted into available, claimed or locked.  - The player is taken from the basket, so the basket needs a player first: authenticate it with `getBasketAuthUrl`, or create it with `username_id` using basic auth. Without one this returns a 401. - If the store has no active program, `data` is null. - All figures cover the current period and start again at the program's `next_period_start`. - A player with no purchases yet in the period is returned at 0 points. - Every reward in `program.milestones` appears in exactly one of `available_rewards`, `claimed_rewards` or `locked_rewards`:   - `locked_rewards`: the reward's milestone has not been reached.   - `claimed_rewards`: an `exclusive` reward the player has already bought this period (or holds in this basket), or a `free` or `discount` reward whose discounted purchase has been completed this period. `unlocked` rewards are never claimed.   - `available_rewards`: every other reward on a reached milestone.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new TebexHeadless\Api\HeadlessApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$basket_ident = c00244-d2ac2e77418a55b25292a6bc7a719ad9c529ba2c; // string | The basket identifier.
+
+try {
+    $result = $apiInstance->getMilestoneProgress($basket_ident);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HeadlessApi->getMilestoneProgress: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **basket_ident** | **string**| The basket identifier. | |
+
+### Return type
+
+[**\TebexHeadless\Model\MilestoneProgressResponse**](../Model/MilestoneProgressResponse.md)
 
 ### Authorization
 

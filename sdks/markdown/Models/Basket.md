@@ -24,6 +24,7 @@
 | **packages** | [**List**](BasketPackage.md) |  | [optional] [default to null] |
 | **custom** | [**Object**](.md) |  | [optional] [default to null] |
 | **links** | [**BasketLinks**](BasketLinks.md) |  | [optional] [default to null] |
+| **milestone\_summary** | [**BasketMilestoneSummary**](BasketMilestoneSummary.md) | Only returned by &#x60;getBasket&#x60;, when the basket has a player and the store has an active Milestones program. | [optional] [default to null] |
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

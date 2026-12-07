@@ -12,6 +12,7 @@ docs/ApplyGiftCard200Response.md
 docs/Basket.md
 docs/BasketAuthResponseInner.md
 docs/BasketLinks.md
+docs/BasketMilestoneSummary.md
 docs/BasketPackage.md
 docs/BasketPackageInBasket.md
 docs/BasketResponse.md
@@ -37,6 +38,12 @@ docs/GiftCard.md
 docs/GiftcardBalanceData.md
 docs/GiftcardBalanceModule.md
 docs/HeadlessApi.md
+docs/Milestone.md
+docs/MilestoneProgram.md
+docs/MilestoneProgramResponse.md
+docs/MilestoneProgress.md
+docs/MilestoneProgressResponse.md
+docs/MilestoneReward.md
 docs/Module.md
 docs/ModuleBase.md
 docs/ModulesResponse.md
@@ -96,6 +103,7 @@ src/TebexHeadless/model/ApplyGiftCard200Response.js
 src/TebexHeadless/model/Basket.js
 src/TebexHeadless/model/BasketAuthResponseInner.js
 src/TebexHeadless/model/BasketLinks.js
+src/TebexHeadless/model/BasketMilestoneSummary.js
 src/TebexHeadless/model/BasketPackage.js
 src/TebexHeadless/model/BasketPackageInBasket.js
 src/TebexHeadless/model/BasketResponse.js
@@ -119,6 +127,12 @@ src/TebexHeadless/model/FeaturedPackageModule.js
 src/TebexHeadless/model/GiftCard.js
 src/TebexHeadless/model/GiftcardBalanceData.js
 src/TebexHeadless/model/GiftcardBalanceModule.js
+src/TebexHeadless/model/Milestone.js
+src/TebexHeadless/model/MilestoneProgram.js
+src/TebexHeadless/model/MilestoneProgramResponse.js
+src/TebexHeadless/model/MilestoneProgress.js
+src/TebexHeadless/model/MilestoneProgressResponse.js
+src/TebexHeadless/model/MilestoneReward.js
 src/TebexHeadless/model/Module.js
 src/TebexHeadless/model/ModuleBase.js
 src/TebexHeadless/model/ModulesResponse.js
@@ -173,6 +187,7 @@ test/TebexHeadless/model/ApplyGiftCard200Response.spec.js
 test/TebexHeadless/model/Basket.spec.js
 test/TebexHeadless/model/BasketAuthResponseInner.spec.js
 test/TebexHeadless/model/BasketLinks.spec.js
+test/TebexHeadless/model/BasketMilestoneSummary.spec.js
 test/TebexHeadless/model/BasketPackage.spec.js
 test/TebexHeadless/model/BasketPackageInBasket.spec.js
 test/TebexHeadless/model/BasketResponse.spec.js
@@ -196,6 +211,12 @@ test/TebexHeadless/model/FeaturedPackageModule.spec.js
 test/TebexHeadless/model/GiftCard.spec.js
 test/TebexHeadless/model/GiftcardBalanceData.spec.js
 test/TebexHeadless/model/GiftcardBalanceModule.spec.js
+test/TebexHeadless/model/Milestone.spec.js
+test/TebexHeadless/model/MilestoneProgram.spec.js
+test/TebexHeadless/model/MilestoneProgramResponse.spec.js
+test/TebexHeadless/model/MilestoneProgress.spec.js
+test/TebexHeadless/model/MilestoneProgressResponse.spec.js
+test/TebexHeadless/model/MilestoneReward.spec.js
 test/TebexHeadless/model/Module.spec.js
 test/TebexHeadless/model/ModuleBase.spec.js
 test/TebexHeadless/model/ModulesResponse.spec.js

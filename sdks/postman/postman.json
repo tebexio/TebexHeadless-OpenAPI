@@ -5,7 +5,7 @@
 		    "content": "The headless API is designed for implementing your own store frontend with the data of your store. You are able to call the Headless API directly from a web browser (such as within an SPA), from a backend server, or in-game GUIs.",
 		    "type": "text/markdown"
 		},
-		"version": "2.1.0",
+		"version": "2.2.0",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
@@ -250,7 +250,7 @@
                                     ],
                                     "body": {
                                         "mode": "raw",
-                                        "raw": "{\n \"complete_url\": \"<string>\",\n \"cancel_url\": \"<string>\",\n \"custom\": \"<string>\",\n \"complete_auto_redirect\": \"<string>\"\n}",
+                                        "raw": "{\n \"username\": \"<string>\",\n \"username_id\": \"<string>\",\n \"email\": \"<string>\",\n \"email_immutable\": \"<string>\",\n \"ip_address\": \"<string>\",\n \"complete_url\": \"<string>\",\n \"cancel_url\": \"<string>\",\n \"custom\": \"<string>\",\n \"complete_auto_redirect\": \"<string>\"\n}",
                                         "options": {
                                             "raw": {
                                                 "language": "json"
@@ -751,6 +751,57 @@
                             ]
                         },
 	                        {
+    "name": "/baskets/:basketIdent/milestones/progress",
+                "description": "Returns where the basket's player stands in the current period of the store's active Milestones program: their points, the milestone they hold, the next one, and every reward sorted into available, claimed or locked.  - The player is taken from the basket, so the basket needs a player first: authenticate it with `getBasketAuthUrl`, or create it with `username_id` using basic auth. Without one this returns a 401. - If the store has no active program, `data` is null. - All figures cover the current period and start again at the program's `next_period_start`. - A player with no purchases yet in the period is returned at 0 points. - Every reward in `program.milestones` appears in exactly one of `available_rewards`, `claimed_rewards` or `locked_rewards`:   - `locked_rewards`: the reward's milestone has not been reached.   - `claimed_rewards`: an `exclusive` reward the player has already bought this period (or holds in this basket), or a `free` or `discount` reward whose discounted purchase has been completed this period. `unlocked` rewards are never claimed.   - `available_rewards`: every other reward on a reached milestone.",
+                 "item": [
+                            {
+                                "name": "Get the basket player's Milestones progress.",
+                                "request": {
+                                    "method": "GET",
+                                    "header": [
+                                        {
+                                            "key": "Accept",
+                                            "value": "application/json",
+                                            "description": "",
+                                            "disabled": false
+                                        }
+                                    ],
+                                    "body": {
+                                        "mode": "raw",
+                                        "raw": "",
+                                        "options": {
+                                            "raw": {
+                                                "language": "json"
+                                            }
+                                        }
+                                    },
+                                    "url": {
+                                        "raw": "{{baseUrl}}/baskets/:basketIdent/milestones/progress",
+                                        "host": [
+                                            "{{baseUrl}}"
+                                        ],
+                                        "path": [
+                                            "baskets",
+                                            ":basketIdent",
+                                            "milestones",
+                                            "progress"
+                                        ],
+                                        "variable": [
+                                            {
+                                                "key": "basketIdent",
+                                                "value": "",
+                                                "description": "The basket identifier."
+                                            }
+                                        ],
+                                        "query": [
+                                        ]
+                                    },
+                                    "description": "Returns where the basket's player stands in the current period of the store's active Milestones program: their points, the milestone they hold, the next one, and every reward sorted into available, claimed or locked.  - The player is taken from the basket, so the basket needs a player first: authenticate it with `getBasketAuthUrl`, or create it with `username_id` using basic auth. Without one this returns a 401. - If the store has no active program, `data` is null. - All figures cover the current period and start again at the program's `next_period_start`. - A player with no purchases yet in the period is returned at 0 points. - Every reward in `program.milestones` appears in exactly one of `available_rewards`, `claimed_rewards` or `locked_rewards`:   - `locked_rewards`: the reward's milestone has not been reached.   - `claimed_rewards`: an `exclusive` reward the player has already bought this period (or holds in this basket), or a `free` or `discount` reward whose discounted purchase has been completed this period. `unlocked` rewards are never claimed.   - `available_rewards`: every other reward on a reached milestone."
+                                }
+                            }
+                            ]
+                        },
+	                        {
     "name": "/categories",
                 "description": "Gets all categories from a webstore. This does not include package information. To include package information, add `?includePackages=1` to the URL.",
                  "item": [
@@ -1178,6 +1229,50 @@
                                         ]
                                     },
                                     "description": "Gets a single community goal by its ID.  Requires basic auth: the username is the webstore identifier and the password is the account's checkout API key."
+                                }
+                            }
+                            ]
+                        },
+	                        {
+    "name": "/milestones/program",
+                "description": "Milestones is the store's loyalty program: players earn points when they buy, and each points threshold they reach (a milestone) opens up rewards.  Returns the store's active program with every milestone and its rewards. No authentication is required, so it can be shown to visitors who have not logged in.  - Milestones are sorted by `point_threshold`, lowest first. - The earning fields and milestones are those of the configuration currently in effect. A change queued for the next period appears once that period starts. - Rewards whose package has been removed or disabled are left out. - If the store has no active program, this returns a 404.",
+                 "item": [
+                            {
+                                "name": "Get the webstore's active Milestones program.",
+                                "request": {
+                                    "method": "GET",
+                                    "header": [
+                                        {
+                                            "key": "Accept",
+                                            "value": "application/json",
+                                            "description": "",
+                                            "disabled": false
+                                        }
+                                    ],
+                                    "body": {
+                                        "mode": "raw",
+                                        "raw": "",
+                                        "options": {
+                                            "raw": {
+                                                "language": "json"
+                                            }
+                                        }
+                                    },
+                                    "url": {
+                                        "raw": "{{baseUrl}}/milestones/program",
+                                        "host": [
+                                            "{{baseUrl}}"
+                                        ],
+                                        "path": [
+                                            "milestones",
+                                            "program"
+                                        ],
+                                        "variable": [
+                                        ],
+                                        "query": [
+                                        ]
+                                    },
+                                    "description": "Milestones is the store's loyalty program: players earn points when they buy, and each points threshold they reach (a milestone) opens up rewards.  Returns the store's active program with every milestone and its rewards. No authentication is required, so it can be shown to visitors who have not logged in.  - Milestones are sorted by `point_threshold`, lowest first. - The earning fields and milestones are those of the configuration currently in effect. A change queued for the next period appears once that period starts. - Rewards whose package has been removed or disabled are left out. - If the store has no active program, this returns a 404."
                                 }
                             }
                             ]

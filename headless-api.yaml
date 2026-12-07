@@ -9,7 +9,7 @@ info:
   license:
     name: MIT
     url: https://opensource.org/license/mit
-  version: 2.1.0
+  version: 2.2.0
 servers:
   - url: https://headless.tebex.io/api/accounts/{token}
     description: Main API scoped to public token
@@ -88,6 +88,33 @@ paths:
             schema:
               type: object
               properties:
+                username:
+                  type: string
+                  nullable: true
+                  maxLength: 255
+                  description: The username of the player the basket is being created for.
+                  example: "Notch"
+                username_id:
+                  type: string
+                  nullable: true
+                  description: The platform ID of the player the basket is being created for. Requires basic authentication (private key).
+                  example: "069a79f4-44e9-4726-a5be-fca90e38aaf5"
+                email:
+                  type: string
+                  format: email
+                  nullable: true
+                  description: The email address to associate with the basket.
+                  example: "player@example.com"
+                email_immutable:
+                  type: boolean
+                  nullable: true
+                  description: If true, the user will not be able to change the email address during checkout.
+                  example: false
+                ip_address:
+                  type: string
+                  nullable: true
+                  description: The IP address of the user the basket is being created for. Must be a valid IPv4 or IPv6 address. Requires basic authentication (private key).
+                  example: "127.0.0.1"
                 complete_url:
                   type: string
                   description: A URL the user can return to when checkout is completed.
@@ -273,6 +300,7 @@ paths:
                             created_at: "2024-05-21T18:09:17+00:00"
                             updated_at: "2024-05-21T18:09:17+00:00"
                             ident: pkg_2678660_6276316
+                            milestone_status: null
                             vip_status: null
                         order: 1
                         display_type: list
@@ -351,6 +379,7 @@ paths:
                             created_at: "2025-05-14T13:48:56+00:00"
                             updated_at: "2025-05-14T13:48:56+00:00"
                             ident: pkg_2678661_6834821
+                            milestone_status: null
                             vip_status: null
                         order: 1
                         display_type: list
@@ -420,6 +449,7 @@ paths:
                             created_at: "2024-05-21T18:09:17+00:00"
                             updated_at: "2024-05-21T18:09:17+00:00"
                             ident: pkg_2678660_6276316
+                            milestone_status: null
                             vip_status: null
                         order: 1
                         display_type: list
@@ -572,6 +602,7 @@ paths:
                           created_at: "2024-05-21T18:09:17+00:00"
                           updated_at: "2024-05-21T18:09:17+00:00"
                           ident: pkg_2678660_6276316
+                          milestone_status: null
                           vip_status: null
                       order: 1
                       display_type: list
@@ -731,6 +762,7 @@ paths:
                         created_at: "2024-05-21T18:09:17+00:00"
                         updated_at: "2024-05-21T18:09:17+00:00"
                         ident: pkg_2678660_6276316
+                        milestone_status: null
                         vip_status: null
   /packages?ipAddress={ipAddress}:
     get:
@@ -793,6 +825,7 @@ paths:
                         created_at: "2024-05-21T18:09:17+00:00"
                         updated_at: "2024-05-21T18:09:17+00:00"
                         ident: pkg_2678660_6276316
+                        milestone_status: null
                         vip_status: null
         '422':
           description: The provided request is invalid.
@@ -849,6 +882,7 @@ paths:
                         created_at: "2024-05-21T18:09:17+00:00"
                         updated_at: "2024-05-21T18:09:17+00:00"
                         ident: pkg_2678660_6276316
+                        milestone_status: null
                         vip_status: null
         '422':
           description: The provided request is invalid.
@@ -914,6 +948,7 @@ paths:
                         created_at: "2024-05-21T18:09:17+00:00"
                         updated_at: "2024-05-21T18:09:17+00:00"
                         ident: pkg_2678660_6276316
+                        milestone_status: null
                         vip_status: null
         '422':
           description: The provided request is invalid.
@@ -1593,6 +1628,300 @@ paths:
                 type: about:blank
                 title: Community goal not found
                 detail: No community goal with that ID exists for this account
+  /milestones/program:
+    get:
+      tags:
+      - Headless
+      operationId: getMilestoneProgram
+      summary: Get the webstore's active Milestones program.
+      description: |-
+        Milestones is the store's loyalty program: players earn points when they buy, and each points threshold they reach (a milestone) opens up rewards.
+
+        Returns the store's active program with every milestone and its rewards. No authentication is required, so it can be shown to visitors who have not logged in.
+
+        - Milestones are sorted by `point_threshold`, lowest first.
+        - The earning fields and milestones are those of the configuration currently in effect. A change queued for the next period appears once that period starts.
+        - Rewards whose package has been removed or disabled are left out.
+        - If the store has no active program, this returns a 404.
+      responses:
+        '200':
+          description: |-
+            Successful response returns the active program.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MilestoneProgramResponse"
+              example:
+                data:
+                  id: 181
+                  name: Loyalty Rewards
+                  description: Earn points on every purchase and unlock rewards.
+                  point_term: Points
+                  base_earning_rate: 10
+                  include_free_packages: false
+                  free_package_points: 0
+                  start_time: "2026-11-01T00:00:00+00:00"
+                  expire_time: null
+                  status: active
+                  rolling_period: monthly
+                  current_period_start: "2026-11-01T00:00:00+00:00"
+                  next_period_start: "2026-12-01T00:00:00+00:00"
+                  milestones:
+                    - id: 12
+                      name: Bronze
+                      image_url: https://cdn.example.com/milestones/images/abc123.png
+                      point_threshold: 0
+                      rewards:
+                        - id: 55
+                          milestone_id: 12
+                          package_id: 100
+                          type: free
+                          discount_percentage: 100
+                    - id: 13
+                      name: Silver
+                      image_url: null
+                      point_threshold: 500
+                      rewards:
+                        - id: 56
+                          milestone_id: 13
+                          package_id: 101
+                          type: unlocked
+                          discount_percentage: null
+                        - id: 57
+                          milestone_id: 13
+                          package_id: 102
+                          type: exclusive
+                          discount_percentage: null
+                    - id: 14
+                      name: Gold
+                      image_url: null
+                      point_threshold: 1500
+                      rewards:
+                        - id: 58
+                          milestone_id: 14
+                          package_id: 103
+                          type: free
+                          discount_percentage: 100
+        '404':
+          description: |-
+            The store has no active Milestones program, or the webstore token is not recognised.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                noProgram:
+                  summary: No active program
+                  value:
+                    status: 404
+                    type: about:blank
+                    title: No active milestone program
+                    detail: This account has no active milestone program
+                unknownAccount:
+                  summary: Unknown webstore token
+                  value:
+                    status: 404
+                    type: about:blank
+                    title: Invalid account identifier provided
+                    detail: Account not found
+  /baskets/{basketIdent}/milestones/progress:
+    get:
+      tags:
+      - Headless
+      operationId: getMilestoneProgress
+      summary: Get the basket player's Milestones progress.
+      parameters:
+        - $ref: "#/components/parameters/basketIdent"
+      description: |-
+        Returns where the basket's player stands in the current period of the store's active Milestones program: their points, the milestone they hold, the next one, and every reward sorted into available, claimed or locked.
+
+        - The player is taken from the basket, so the basket needs a player first: authenticate it with `getBasketAuthUrl`, or create it with `username_id` using basic auth. Without one this returns a 401.
+        - If the store has no active program, `data` is null.
+        - All figures cover the current period and start again at the program's `next_period_start`.
+        - A player with no purchases yet in the period is returned at 0 points.
+        - Every reward in `program.milestones` appears in exactly one of `available_rewards`, `claimed_rewards` or `locked_rewards`:
+          - `locked_rewards`: the reward's milestone has not been reached.
+          - `claimed_rewards`: an `exclusive` reward the player has already bought this period (or holds in this basket), or a `free` or `discount` reward whose discounted purchase has been completed this period. `unlocked` rewards are never claimed.
+          - `available_rewards`: every other reward on a reached milestone.
+      responses:
+        '200':
+          description: |-
+            Successful response returns the player's progress, or null when the store has no active program.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MilestoneProgressResponse"
+              examples:
+                progress:
+                  summary: A player with 620 points
+                  value:
+                    data:
+                      program:
+                        id: 181
+                        name: Loyalty Rewards
+                        description: Earn points on every purchase and unlock rewards.
+                        point_term: Points
+                        base_earning_rate: 10
+                        include_free_packages: false
+                        free_package_points: 0
+                        start_time: "2026-11-01T00:00:00+00:00"
+                        expire_time: null
+                        status: active
+                        rolling_period: monthly
+                        current_period_start: "2026-11-01T00:00:00+00:00"
+                        next_period_start: "2026-12-01T00:00:00+00:00"
+                        milestones:
+                          - id: 12
+                            name: Bronze
+                            image_url: https://cdn.example.com/milestones/images/abc123.png
+                            point_threshold: 0
+                            rewards:
+                              - id: 55
+                                milestone_id: 12
+                                package_id: 100
+                                type: free
+                                discount_percentage: 100
+                          - id: 13
+                            name: Silver
+                            image_url: null
+                            point_threshold: 500
+                            rewards:
+                              - id: 56
+                                milestone_id: 13
+                                package_id: 101
+                                type: unlocked
+                                discount_percentage: null
+                              - id: 57
+                                milestone_id: 13
+                                package_id: 102
+                                type: exclusive
+                                discount_percentage: null
+                          - id: 14
+                            name: Gold
+                            image_url: null
+                            point_threshold: 1500
+                            rewards:
+                              - id: 58
+                                milestone_id: 14
+                                package_id: 103
+                                type: free
+                                discount_percentage: 100
+                      username_id: "76561198000000000"
+                      current_milestone:
+                        id: 13
+                        name: Silver
+                        image_url: null
+                        point_threshold: 500
+                        rewards:
+                          - id: 56
+                            milestone_id: 13
+                            package_id: 101
+                            type: unlocked
+                            discount_percentage: null
+                          - id: 57
+                            milestone_id: 13
+                            package_id: 102
+                            type: exclusive
+                            discount_percentage: null
+                      next_milestone:
+                        id: 14
+                        name: Gold
+                        image_url: null
+                        point_threshold: 1500
+                        rewards:
+                          - id: 58
+                            milestone_id: 14
+                            package_id: 103
+                            type: free
+                            discount_percentage: 100
+                      point_balance: 620
+                      points_to_next_milestone: 880
+                      available_rewards:
+                        - id: 56
+                          milestone_id: 13
+                          package_id: 101
+                          type: unlocked
+                          discount_percentage: null
+                        - id: 57
+                          milestone_id: 13
+                          package_id: 102
+                          type: exclusive
+                          discount_percentage: null
+                      claimed_rewards:
+                        - id: 55
+                          milestone_id: 12
+                          package_id: 100
+                          type: free
+                          discount_percentage: 100
+                      locked_rewards:
+                        - id: 58
+                          milestone_id: 14
+                          package_id: 103
+                          type: free
+                          discount_percentage: 100
+                      milestone_reached_at: "2026-11-14T18:22:05+00:00"
+                noProgram:
+                  summary: No active program
+                  value:
+                    data: null
+        '400':
+          description: |-
+            The basket belongs to a different webstore.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                status: 400
+                type: about:blank
+                title: This basket doesn't belong to this account
+                detail: Please use the correct accountIdentifier
+        '401':
+          description: |-
+            The basket has no player. Authenticate the basket with `getBasketAuthUrl` (or create it with `username_id` using basic auth) first.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                status: 401
+                type: about:blank
+                title: Basket not authenticated
+                detail: The basket has no authenticated player; call /auth before requesting milestone progress
+        '404':
+          description: |-
+            The basket or the webstore token is not recognised.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                unknownBasket:
+                  summary: Unknown basket
+                  value:
+                    status: 404
+                    type: about:blank
+                    title: Invalid basket identifier provided
+                    detail: Basket not found
+                unknownAccount:
+                  summary: Unknown webstore token
+                  value:
+                    status: 404
+                    type: about:blank
+                    title: Invalid account identifier provided
+                    detail: Account not found
+        '422':
+          description: |-
+            The basket identifier is malformed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                status: 422
+                type: about:blank
+                title: Invalid basket identifier provided
+                detail: The provided basket identifier is invalid
 components:
   securitySchemes:
     basicAuth:
@@ -1864,6 +2193,9 @@ components:
             ref: 1234
         links:
           $ref: "#/components/schemas/BasketLinks"
+        milestone_summary:
+          $ref: "#/components/schemas/BasketMilestoneSummary"
+          description: Only returned by `getBasket`, when the basket has a player and the store has an active Milestones program.
     BasketLinks:
       type: object
       properties:
@@ -2051,11 +2383,36 @@ components:
             The package's string identifier, returned on every package (standard, dynamic and external). Treat it as an opaque string: store it and send it back as-is to `getPackage` and `addBasketPackage`; don't build or parse it.
 
             It has the form `{prefix}_{categoryId}_{id}`, where `prefix` is `pkg` (standard), `dyn` (dynamic, numeric id) or `ext` (external, e.g. `ext_10_{asset-uuid}` for INTRACT, with the provider's identifier URL-encoded).
-        vip_status:
-          type: string
-          nullable: true
+        milestone_status:
+          type:
+            - 'null'
+            - string
+          enum: [locked, available, claimed, null]
           example: null
-          description: The package's VIP status. Only `null` has been observed so far, so the non-null type is unconfirmed.
+          description: |-
+            The package's state in the store's Milestones program for the requesting player. Null when the package is not a reward in the active program (or there is no active program). Not returned on dynamic or external packages.
+
+            - `locked`: the player has not reached the reward's milestone. A locked `exclusive` or `unlocked` reward can't be added to the basket; a locked `free` or `discount` reward can, at its regular price.
+            - `available`: the milestone is reached and the reward can be used.
+            - `claimed`: an `exclusive` reward already bought this period or held in this basket (can't be added again), or a `free` or `discount` reward whose discounted purchase is complete this period (can be added again at its regular price).
+
+            Without an authenticated basket the player is treated as having no milestones.
+        vip_status:
+          type:
+            - 'null'
+            - string
+          enum: [locked, available, claimed, null]
+          example: null
+          deprecated: true
+          description: Deprecated alias of `milestone_status`, always the same value. Use `milestone_status`.
+        purchasable:
+          type: boolean
+          example: true
+          description: |-
+            Whether the player can buy this package. Only returned when it has been worked out: when the request sets `purchasability=true` together with `basketIdent`, or when a Milestones reward blocks the package.
+
+            - False for a locked or claimed `exclusive` reward and a locked `unlocked` reward.
+            - With `purchasability=true`, also false for any other package whose `milestone_status` is `locked` or `claimed`, and (for an authenticated basket) when the player's purchase limits rule it out.
     BasketPackage:
       type: object
       description: A package within an existing basket.
@@ -2882,3 +3239,256 @@ components:
           type: string
           format: date-time
           example: "2026-09-17T11:44:46+00:00"
+
+    MilestoneProgramResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/MilestoneProgram'
+
+    MilestoneProgram:
+      type: object
+      description: A store's Milestones (loyalty) program.
+      required: [id, name, description, point_term, base_earning_rate, include_free_packages, free_package_points, start_time, expire_time, status, rolling_period, current_period_start, next_period_start, milestones]
+      properties:
+        id:
+          type: integer
+          example: 181
+        name:
+          type: string
+          example: Loyalty Rewards
+        description:
+          type:
+            - 'null'
+            - string
+          example: Earn points on every purchase and unlock rewards.
+        point_term:
+          type: string
+          description: What the store calls its points, for display.
+          example: Points
+        base_earning_rate:
+          type:
+            - 'null'
+            - number
+          description: Points earned per unit of the store's currency spent. Null only if the program has no configuration in effect yet.
+          example: 10
+        include_free_packages:
+          type:
+            - 'null'
+            - boolean
+          description: Whether free packages earn points. Null only if the program has no configuration in effect yet.
+          example: false
+        free_package_points:
+          type:
+            - 'null'
+            - integer
+          description: Points earned for each free package when `include_free_packages` is true. Null only if the program has no configuration in effect yet.
+          example: 0
+        start_time:
+          type:
+            - 'null'
+            - string
+          format: date-time
+          description: When the program starts. Null means it has no start date.
+          example: "2026-11-01T00:00:00+00:00"
+        expire_time:
+          type:
+            - 'null'
+            - string
+          format: date-time
+          description: When the program ends. Null means it has no end date.
+          example: null
+        status:
+          type: string
+          enum: [draft, active, stopped]
+          description: The program's status. Always `active` on these endpoints, which only return the active program.
+          example: active
+        rolling_period:
+          type:
+            - 'null'
+            - string
+          enum: [monthly, annually, null]
+          description: How often points reset. Null for a one-off campaign that ends at the end of its month instead of rolling over.
+          example: monthly
+        current_period_start:
+          type: string
+          format: date-time
+          description: Start of the current period (UTC). Points and claims count from here. This can be partway through a month if the store reset points.
+          example: "2026-11-01T00:00:00+00:00"
+        next_period_start:
+          type:
+            - 'null'
+            - string
+          format: date-time
+          description: When points next reset (UTC). Null when `rolling_period` is null.
+          example: "2026-12-01T00:00:00+00:00"
+        milestones:
+          type: array
+          description: The program's milestones, sorted by `point_threshold`, lowest first. Empty if the program has no configuration in effect yet.
+          items:
+            $ref: '#/components/schemas/Milestone'
+
+    Milestone:
+      type: object
+      description: A points threshold in a Milestones program and the rewards it opens up.
+      required: [id, name, image_url, point_threshold, rewards]
+      properties:
+        id:
+          type: integer
+          example: 13
+        name:
+          type: string
+          example: Silver
+        image_url:
+          type:
+            - 'null'
+            - string
+          format: uri
+          example: null
+        point_threshold:
+          type: integer
+          minimum: 0
+          description: Points needed in the current period to reach this milestone.
+          example: 500
+        rewards:
+          type: array
+          description: Rewards for reaching this milestone. Rewards whose package has been removed or disabled are left out.
+          items:
+            $ref: '#/components/schemas/MilestoneReward'
+
+    MilestoneReward:
+      type: object
+      description: A package reward on a milestone.
+      required: [id, milestone_id, package_id, type, discount_percentage]
+      properties:
+        id:
+          type: integer
+          example: 56
+        milestone_id:
+          type: integer
+          description: The milestone this reward belongs to.
+          example: 13
+        package_id:
+          type: integer
+          description: The numeric ID of the rewarded package.
+          example: 101
+        type:
+          type: string
+          enum: [free, unlocked, exclusive, discount]
+          description: |-
+            What reaching the milestone gives the player:
+
+            - `free`: the package is free, once per period.
+            - `unlocked`: the package can only be bought once the milestone is reached.
+            - `exclusive`: the package can only be bought once the milestone is reached, and only once per period.
+            - `discount`: a partial discount of `discount_percentage`, once per period. Can't be set up in the control panel; only returned for older rewards.
+          example: unlocked
+        discount_percentage:
+          type:
+            - 'null'
+            - number
+          description: The discount on the package, as a percentage. 100 for `free`, the discount for `discount`, null for `unlocked` and `exclusive`.
+          example: null
+
+    MilestoneProgressResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          description: The player's progress, or null when the store has no active program.
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/MilestoneProgress'
+
+    MilestoneProgress:
+      type: object
+      description: A player's progress in the current period of the store's Milestones program.
+      required: [program, username_id, current_milestone, next_milestone, point_balance, points_to_next_milestone, available_rewards, claimed_rewards, locked_rewards, milestone_reached_at]
+      properties:
+        program:
+          $ref: '#/components/schemas/MilestoneProgram'
+        username_id:
+          type: string
+          description: The platform ID of the basket's authenticated player.
+          example: "76561198000000000"
+        current_milestone:
+          description: The milestone the player holds. Null if they have not reached any.
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/Milestone'
+        next_milestone:
+          description: The lowest milestone with a `point_threshold` above `point_balance`. Null if the player has reached the highest one.
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/Milestone'
+        point_balance:
+          type: integer
+          minimum: 0
+          description: Points earned in the current period.
+          example: 620
+        points_to_next_milestone:
+          type:
+            - 'null'
+            - integer
+          minimum: 1
+          description: Points still needed to reach `next_milestone`. Null when `next_milestone` is null.
+          example: 880
+        available_rewards:
+          type: array
+          description: Rewards on reached milestones that the player can still use this period.
+          items:
+            $ref: '#/components/schemas/MilestoneReward'
+        claimed_rewards:
+          type: array
+          description: Rewards already used this period. An `exclusive` reward counts once bought, or while held in this basket. A `free` or `discount` reward counts once its purchase is complete.
+          items:
+            $ref: '#/components/schemas/MilestoneReward'
+        locked_rewards:
+          type: array
+          description: Rewards on milestones the player has not reached.
+          items:
+            $ref: '#/components/schemas/MilestoneReward'
+        milestone_reached_at:
+          type:
+            - 'null'
+            - string
+          format: date-time
+          description: When the player reached `current_milestone` this period. Null when `current_milestone` is null, and for a player with no purchases yet this period (even if they hold a 0-point milestone).
+          example: "2026-11-14T18:22:05+00:00"
+
+    BasketMilestoneSummary:
+      type: object
+      description: |-
+        A short summary of the basket player's Milestones progress. Only returned by `getBasket`, and only when the basket has an authenticated player and the store has an active program. Use `getMilestoneProgress` for the full detail.
+      required: [program_id, point_term, point_balance, current_milestone_id, next_milestone_id, points_to_next_milestone]
+      properties:
+        program_id:
+          type: integer
+          example: 181
+        point_term:
+          type: string
+          example: Points
+        point_balance:
+          type: integer
+          minimum: 0
+          example: 620
+        current_milestone_id:
+          type:
+            - 'null'
+            - integer
+          description: The highest milestone at or below `point_balance`. Null if none.
+          example: 13
+        next_milestone_id:
+          type:
+            - 'null'
+            - integer
+          description: The lowest milestone above `point_balance`. Null if the player has reached the highest one.
+          example: 14
+        points_to_next_milestone:
+          type:
+            - 'null'
+            - integer
+          minimum: 1
+          description: Points still needed to reach the next milestone. Null when `next_milestone_id` is null.
+          example: 880

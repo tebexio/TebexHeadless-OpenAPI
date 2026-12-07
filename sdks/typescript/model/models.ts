@@ -9,6 +9,7 @@ export * from './applyGiftCard200Response';
 export * from './basket';
 export * from './basketAuthResponseInner';
 export * from './basketLinks';
+export * from './basketMilestoneSummary';
 export * from './basketPackage';
 export * from './basketPackageInBasket';
 export * from './basketResponse';
@@ -32,6 +33,12 @@ export * from './featuredPackageModule';
 export * from './giftCard';
 export * from './giftcardBalanceData';
 export * from './giftcardBalanceModule';
+export * from './milestone';
+export * from './milestoneProgram';
+export * from './milestoneProgramResponse';
+export * from './milestoneProgress';
+export * from './milestoneProgressResponse';
+export * from './milestoneReward';
 export * from './module';
 export * from './moduleBase';
 export * from './modulesResponse';
@@ -98,6 +105,7 @@ import { ApplyGiftCard200Response } from './applyGiftCard200Response';
 import { Basket } from './basket';
 import { BasketAuthResponseInner } from './basketAuthResponseInner';
 import { BasketLinks } from './basketLinks';
+import { BasketMilestoneSummary } from './basketMilestoneSummary';
 import { BasketPackage } from './basketPackage';
 import { BasketPackageInBasket } from './basketPackageInBasket';
 import { BasketResponse } from './basketResponse';
@@ -121,6 +129,12 @@ import { FeaturedPackageModule } from './featuredPackageModule';
 import { GiftCard } from './giftCard';
 import { GiftcardBalanceData } from './giftcardBalanceData';
 import { GiftcardBalanceModule } from './giftcardBalanceModule';
+import { Milestone } from './milestone';
+import { MilestoneProgram } from './milestoneProgram';
+import { MilestoneProgramResponse } from './milestoneProgramResponse';
+import { MilestoneProgress } from './milestoneProgress';
+import { MilestoneProgressResponse } from './milestoneProgressResponse';
+import { MilestoneReward } from './milestoneReward';
 import { Module } from './module';
 import { ModuleBase } from './moduleBase';
 import { ModulesResponse } from './modulesResponse';
@@ -182,6 +196,11 @@ let enumsMap: {[index: string]: any} = {
         "Category.DisplayTypeEnum": Category.DisplayTypeEnum,
         "CommunityGoal.StatusEnum": CommunityGoal.StatusEnum,
         "CommunityGoalData.BarStyleEnum": CommunityGoalData.BarStyleEnum,
+        "MilestoneProgram.StatusEnum": MilestoneProgram.StatusEnum,
+        "MilestoneProgram.RollingPeriodEnum": MilestoneProgram.RollingPeriodEnum,
+        "MilestoneReward.TypeEnum": MilestoneReward.TypeEnum,
+        "Package.MilestoneStatusEnum": Package.MilestoneStatusEnum,
+        "Package.VipStatusEnum": Package.VipStatusEnum,
         "PackageMedia.TypeEnum": PackageMedia.TypeEnum,
         "PaymentGoalData.BarStyleEnum": PaymentGoalData.BarStyleEnum,
         "SaleAppliesTo.TypeEnum": SaleAppliesTo.TypeEnum,
@@ -201,6 +220,7 @@ let typeMap: {[index: string]: any} = {
     "Basket": Basket,
     "BasketAuthResponseInner": BasketAuthResponseInner,
     "BasketLinks": BasketLinks,
+    "BasketMilestoneSummary": BasketMilestoneSummary,
     "BasketPackage": BasketPackage,
     "BasketPackageInBasket": BasketPackageInBasket,
     "BasketResponse": BasketResponse,
@@ -224,6 +244,12 @@ let typeMap: {[index: string]: any} = {
     "GiftCard": GiftCard,
     "GiftcardBalanceData": GiftcardBalanceData,
     "GiftcardBalanceModule": GiftcardBalanceModule,
+    "Milestone": Milestone,
+    "MilestoneProgram": MilestoneProgram,
+    "MilestoneProgramResponse": MilestoneProgramResponse,
+    "MilestoneProgress": MilestoneProgress,
+    "MilestoneProgressResponse": MilestoneProgressResponse,
+    "MilestoneReward": MilestoneReward,
     "Module": Module,
     "ModuleBase": ModuleBase,
     "ModulesResponse": ModulesResponse,

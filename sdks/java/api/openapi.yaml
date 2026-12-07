@@ -11,7 +11,7 @@ info:
     url: https://opensource.org/license/mit
   termsOfService: https://tebex.io/terms-creator-agreement
   title: Tebex Headless API
-  version: 2.1.0
+  version: 2.2.0
 servers:
 - description: Main API scoped to public token
   url: "https://headless.tebex.io/api/accounts/{token}"
@@ -262,6 +262,7 @@ paths:
                         created_at: 2024-05-21T18:09:17+00:00
                         updated_at: 2024-05-21T18:09:17+00:00
                         ident: pkg_2678660_6276316
+                        milestone_status: null
                         vip_status: null
                       order: 1
                       display_type: list
@@ -346,6 +347,7 @@ paths:
                         created_at: 2025-05-14T13:48:56+00:00
                         updated_at: 2025-05-14T13:48:56+00:00
                         ident: pkg_2678661_6834821
+                        milestone_status: null
                         vip_status: null
                       order: 1
                       display_type: list
@@ -420,6 +422,7 @@ paths:
                         created_at: 2024-05-21T18:09:17+00:00
                         updated_at: 2024-05-21T18:09:17+00:00
                         ident: pkg_2678660_6276316
+                        milestone_status: null
                         vip_status: null
                       order: 1
                       display_type: list
@@ -581,6 +584,7 @@ paths:
                         created_at: 2024-05-21T18:09:17+00:00
                         updated_at: 2024-05-21T18:09:17+00:00
                         ident: pkg_2678660_6276316
+                        milestone_status: null
                         vip_status: null
                       order: 1
                       display_type: list
@@ -751,6 +755,7 @@ paths:
                       created_at: 2024-05-21T18:09:17+00:00
                       updated_at: 2024-05-21T18:09:17+00:00
                       ident: pkg_2678660_6276316
+                      milestone_status: null
                       vip_status: null
               schema:
                 $ref: '#/components/schemas/PackageResponse'
@@ -815,6 +820,7 @@ paths:
                       created_at: 2024-05-21T18:09:17+00:00
                       updated_at: 2024-05-21T18:09:17+00:00
                       ident: pkg_2678660_6276316
+                      milestone_status: null
                       vip_status: null
               schema:
                 $ref: '#/components/schemas/PackageResponse'
@@ -875,6 +881,7 @@ paths:
                       created_at: 2024-05-21T18:09:17+00:00
                       updated_at: 2024-05-21T18:09:17+00:00
                       ident: pkg_2678660_6276316
+                      milestone_status: null
                       vip_status: null
               schema:
                 $ref: '#/components/schemas/PackageResponse'
@@ -942,6 +949,7 @@ paths:
                       created_at: 2024-05-21T18:09:17+00:00
                       updated_at: 2024-05-21T18:09:17+00:00
                       ident: pkg_2678660_6276316
+                      milestone_status: null
                       vip_status: null
               schema:
                 $ref: '#/components/schemas/PackageResponse'
@@ -1674,6 +1682,301 @@ paths:
       - Headless
       x-accepts:
       - application/json
+  /milestones/program:
+    get:
+      description: |-
+        Milestones is the store's loyalty program: players earn points when they buy, and each points threshold they reach (a milestone) opens up rewards.
+
+        Returns the store's active program with every milestone and its rewards. No authentication is required, so it can be shown to visitors who have not logged in.
+
+        - Milestones are sorted by `point_threshold`, lowest first.
+        - The earning fields and milestones are those of the configuration currently in effect. A change queued for the next period appears once that period starts.
+        - Rewards whose package has been removed or disabled are left out.
+        - If the store has no active program, this returns a 404.
+      operationId: getMilestoneProgram
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                data:
+                  id: 181
+                  name: Loyalty Rewards
+                  description: Earn points on every purchase and unlock rewards.
+                  point_term: Points
+                  base_earning_rate: 10
+                  include_free_packages: false
+                  free_package_points: 0
+                  start_time: 2026-11-01T00:00:00+00:00
+                  expire_time: null
+                  status: active
+                  rolling_period: monthly
+                  current_period_start: 2026-11-01T00:00:00+00:00
+                  next_period_start: 2026-12-01T00:00:00+00:00
+                  milestones:
+                  - id: 12
+                    name: Bronze
+                    image_url: https://cdn.example.com/milestones/images/abc123.png
+                    point_threshold: 0
+                    rewards:
+                    - id: 55
+                      milestone_id: 12
+                      package_id: 100
+                      type: free
+                      discount_percentage: 100
+                  - id: 13
+                    name: Silver
+                    image_url: null
+                    point_threshold: 500
+                    rewards:
+                    - id: 56
+                      milestone_id: 13
+                      package_id: 101
+                      type: unlocked
+                      discount_percentage: null
+                    - id: 57
+                      milestone_id: 13
+                      package_id: 102
+                      type: exclusive
+                      discount_percentage: null
+                  - id: 14
+                    name: Gold
+                    image_url: null
+                    point_threshold: 1500
+                    rewards:
+                    - id: 58
+                      milestone_id: 14
+                      package_id: 103
+                      type: free
+                      discount_percentage: 100
+              schema:
+                $ref: '#/components/schemas/MilestoneProgramResponse'
+          description: Successful response returns the active program.
+        "404":
+          content:
+            application/json:
+              examples:
+                noProgram:
+                  summary: No active program
+                  value:
+                    status: 404
+                    type: about:blank
+                    title: No active milestone program
+                    detail: This account has no active milestone program
+                unknownAccount:
+                  summary: Unknown webstore token
+                  value:
+                    status: 404
+                    type: about:blank
+                    title: Invalid account identifier provided
+                    detail: Account not found
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "The store has no active Milestones program, or the webstore\
+            \ token is not recognised."
+      summary: Get the webstore's active Milestones program.
+      tags:
+      - Headless
+      x-accepts:
+      - application/json
+  /baskets/{basketIdent}/milestones/progress:
+    get:
+      description: |-
+        Returns where the basket's player stands in the current period of the store's active Milestones program: their points, the milestone they hold, the next one, and every reward sorted into available, claimed or locked.
+
+        - The player is taken from the basket, so the basket needs a player first: authenticate it with `getBasketAuthUrl`, or create it with `username_id` using basic auth. Without one this returns a 401.
+        - If the store has no active program, `data` is null.
+        - All figures cover the current period and start again at the program's `next_period_start`.
+        - A player with no purchases yet in the period is returned at 0 points.
+        - Every reward in `program.milestones` appears in exactly one of `available_rewards`, `claimed_rewards` or `locked_rewards`:
+          - `locked_rewards`: the reward's milestone has not been reached.
+          - `claimed_rewards`: an `exclusive` reward the player has already bought this period (or holds in this basket), or a `free` or `discount` reward whose discounted purchase has been completed this period. `unlocked` rewards are never claimed.
+          - `available_rewards`: every other reward on a reached milestone.
+      operationId: getMilestoneProgress
+      parameters:
+      - $ref: '#/components/parameters/basketIdent'
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                progress:
+                  summary: A player with 620 points
+                  value:
+                    data:
+                      program:
+                        id: 181
+                        name: Loyalty Rewards
+                        description: Earn points on every purchase and unlock rewards.
+                        point_term: Points
+                        base_earning_rate: 10
+                        include_free_packages: false
+                        free_package_points: 0
+                        start_time: 2026-11-01T00:00:00+00:00
+                        expire_time: null
+                        status: active
+                        rolling_period: monthly
+                        current_period_start: 2026-11-01T00:00:00+00:00
+                        next_period_start: 2026-12-01T00:00:00+00:00
+                        milestones:
+                        - id: 12
+                          name: Bronze
+                          image_url: https://cdn.example.com/milestones/images/abc123.png
+                          point_threshold: 0
+                          rewards:
+                          - id: 55
+                            milestone_id: 12
+                            package_id: 100
+                            type: free
+                            discount_percentage: 100
+                        - id: 13
+                          name: Silver
+                          image_url: null
+                          point_threshold: 500
+                          rewards:
+                          - id: 56
+                            milestone_id: 13
+                            package_id: 101
+                            type: unlocked
+                            discount_percentage: null
+                          - id: 57
+                            milestone_id: 13
+                            package_id: 102
+                            type: exclusive
+                            discount_percentage: null
+                        - id: 14
+                          name: Gold
+                          image_url: null
+                          point_threshold: 1500
+                          rewards:
+                          - id: 58
+                            milestone_id: 14
+                            package_id: 103
+                            type: free
+                            discount_percentage: 100
+                      username_id: "76561198000000000"
+                      current_milestone:
+                        id: 13
+                        name: Silver
+                        image_url: null
+                        point_threshold: 500
+                        rewards:
+                        - id: 56
+                          milestone_id: 13
+                          package_id: 101
+                          type: unlocked
+                          discount_percentage: null
+                        - id: 57
+                          milestone_id: 13
+                          package_id: 102
+                          type: exclusive
+                          discount_percentage: null
+                      next_milestone:
+                        id: 14
+                        name: Gold
+                        image_url: null
+                        point_threshold: 1500
+                        rewards:
+                        - id: 58
+                          milestone_id: 14
+                          package_id: 103
+                          type: free
+                          discount_percentage: 100
+                      point_balance: 620
+                      points_to_next_milestone: 880
+                      available_rewards:
+                      - id: 56
+                        milestone_id: 13
+                        package_id: 101
+                        type: unlocked
+                        discount_percentage: null
+                      - id: 57
+                        milestone_id: 13
+                        package_id: 102
+                        type: exclusive
+                        discount_percentage: null
+                      claimed_rewards:
+                      - id: 55
+                        milestone_id: 12
+                        package_id: 100
+                        type: free
+                        discount_percentage: 100
+                      locked_rewards:
+                      - id: 58
+                        milestone_id: 14
+                        package_id: 103
+                        type: free
+                        discount_percentage: 100
+                      milestone_reached_at: 2026-11-14T18:22:05+00:00
+                noProgram:
+                  summary: No active program
+                  value:
+                    data: null
+              schema:
+                $ref: '#/components/schemas/MilestoneProgressResponse'
+          description: "Successful response returns the player's progress, or null\
+            \ when the store has no active program."
+        "400":
+          content:
+            application/json:
+              example:
+                status: 400
+                type: about:blank
+                title: This basket doesn't belong to this account
+                detail: Please use the correct accountIdentifier
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The basket belongs to a different webstore.
+        "401":
+          content:
+            application/json:
+              example:
+                status: 401
+                type: about:blank
+                title: Basket not authenticated
+                detail: The basket has no authenticated player; call /auth before
+                  requesting milestone progress
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The basket has no player. Authenticate the basket with `getBasketAuthUrl`
+            (or create it with `username_id` using basic auth) first.
+        "404":
+          content:
+            application/json:
+              examples:
+                unknownBasket:
+                  summary: Unknown basket
+                  value:
+                    status: 404
+                    type: about:blank
+                    title: Invalid basket identifier provided
+                    detail: Basket not found
+                unknownAccount:
+                  summary: Unknown webstore token
+                  value:
+                    status: 404
+                    type: about:blank
+                    title: Invalid account identifier provided
+                    detail: Account not found
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The basket or the webstore token is not recognised.
+        "422":
+          content:
+            application/json:
+              example:
+                status: 422
+                type: about:blank
+                title: Invalid basket identifier provided
+                detail: The provided basket identifier is invalid
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The basket identifier is malformed.
+      summary: Get the basket player's Milestones progress.
+      tags:
+      - Headless
+      x-accepts:
+      - application/json
 components:
   parameters:
     basketIdent:
@@ -2016,6 +2319,13 @@ components:
           coupons:
           - code: Academy10
           - code: Academy10
+          milestone_summary:
+            current_milestone_id: 13
+            point_term: Points
+            point_balance: 620
+            next_milestone_id: 14
+            program_id: 181
+            points_to_next_milestone: 880
           base_price: 1.27
           currency: USD
           links:
@@ -2088,6 +2398,13 @@ components:
         coupons:
         - code: Academy10
         - code: Academy10
+        milestone_summary:
+          current_milestone_id: 13
+          point_term: Points
+          point_balance: 620
+          next_milestone_id: 14
+          program_id: 181
+          points_to_next_milestone: 880
         base_price: 1.27
         currency: USD
         links:
@@ -2177,6 +2494,8 @@ components:
           nullable: true
         links:
           $ref: '#/components/schemas/BasketLinks'
+        milestone_summary:
+          $ref: '#/components/schemas/BasketMilestoneSummary'
     BasketLinks:
       example:
         payment: https://checkout.tebex.io/api/payments/tbx-12345
@@ -2205,559 +2524,7 @@ components:
           dynamic: false
           id: 2678660
           packages:
-          - prorate_price: 0.8008282
-            disable_quantity: false
-            ident: pkg_12_456
-            description: <p>this is just a test. only a test. nothing more.</p>
-            discount: 0
-            disable_gifting: false
-            created_at: 2024-05-21T18:09:17+00:00
-            media:
-            - featured: false
-              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              type: image
-              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              primary: true
-            - featured: false
-              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              type: image
-              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              primary: true
-            type: single
-            expiration_date: 2000-01-23T04:56:07.000+00:00
-            updated_at: 2024-05-21T18:09:17+00:00
-            base_price: 5
-            options:
-            - options
-            - options
-            currency: USD
-            id: 6276316
-            slug: slug
-            order: 6
-            image: image
-            variables:
-            - variables
-            - variables
-            total_price: 5
-            creator_meta_data: "{}"
-            user_limit: 1
-            sales_tax: 0
-            name: test package 101
-            vip_status: vip_status
-            category:
-              name: Packages
-              id: 2678660
-          - prorate_price: 0.8008282
-            disable_quantity: false
-            ident: pkg_12_456
-            description: <p>this is just a test. only a test. nothing more.</p>
-            discount: 0
-            disable_gifting: false
-            created_at: 2024-05-21T18:09:17+00:00
-            media:
-            - featured: false
-              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              type: image
-              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              primary: true
-            - featured: false
-              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              type: image
-              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              primary: true
-            type: single
-            expiration_date: 2000-01-23T04:56:07.000+00:00
-            updated_at: 2024-05-21T18:09:17+00:00
-            base_price: 5
-            options:
-            - options
-            - options
-            currency: USD
-            id: 6276316
-            slug: slug
-            order: 6
-            image: image
-            variables:
-            - variables
-            - variables
-            total_price: 5
-            creator_meta_data: "{}"
-            user_limit: 1
-            sales_tax: 0
-            name: test package 101
-            vip_status: vip_status
-            category:
-              name: Packages
-              id: 2678660
-          slug: slug
-          active_tier:
-            package:
-              prorate_price: 0.8008282
-              disable_quantity: false
-              ident: pkg_12_456
-              description: <p>this is just a test. only a test. nothing more.</p>
-              discount: 0
-              disable_gifting: false
-              created_at: 2024-05-21T18:09:17+00:00
-              media:
-              - featured: false
-                name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-                type: image
-                url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-                primary: true
-              - featured: false
-                name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-                type: image
-                url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-                primary: true
-              type: single
-              expiration_date: 2000-01-23T04:56:07.000+00:00
-              updated_at: 2024-05-21T18:09:17+00:00
-              base_price: 5
-              options:
-              - options
-              - options
-              currency: USD
-              id: 6276316
-              slug: slug
-              order: 6
-              image: image
-              variables:
-              - variables
-              - variables
-              total_price: 5
-              creator_meta_data: "{}"
-              user_limit: 1
-              sales_tax: 0
-              name: test package 101
-              vip_status: vip_status
-              category:
-                name: Packages
-                id: 2678660
-            recurring_payment_reference: tbx-r-757925142
-            pending_downgrade_package:
-              name: Bronze
-              id: 6834820
-            username_id: username_id
-            created_at: 2025-05-14T13:48:56.000000Z
-            active: true
-            id: 40796
-            next_payment_date: 2025-06-14T13:48:56+00:00
-            status:
-              description: Active
-              id: 2
-          order: 1
-        - display_type: list
-          parent: "{}"
-          image_url: https://openapi-generator.tech
-          name: Test
-          tiered: false
-          description: description
-          dynamic: false
-          id: 2678660
-          packages:
-          - prorate_price: 0.8008282
-            disable_quantity: false
-            ident: pkg_12_456
-            description: <p>this is just a test. only a test. nothing more.</p>
-            discount: 0
-            disable_gifting: false
-            created_at: 2024-05-21T18:09:17+00:00
-            media:
-            - featured: false
-              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              type: image
-              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              primary: true
-            - featured: false
-              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              type: image
-              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              primary: true
-            type: single
-            expiration_date: 2000-01-23T04:56:07.000+00:00
-            updated_at: 2024-05-21T18:09:17+00:00
-            base_price: 5
-            options:
-            - options
-            - options
-            currency: USD
-            id: 6276316
-            slug: slug
-            order: 6
-            image: image
-            variables:
-            - variables
-            - variables
-            total_price: 5
-            creator_meta_data: "{}"
-            user_limit: 1
-            sales_tax: 0
-            name: test package 101
-            vip_status: vip_status
-            category:
-              name: Packages
-              id: 2678660
-          - prorate_price: 0.8008282
-            disable_quantity: false
-            ident: pkg_12_456
-            description: <p>this is just a test. only a test. nothing more.</p>
-            discount: 0
-            disable_gifting: false
-            created_at: 2024-05-21T18:09:17+00:00
-            media:
-            - featured: false
-              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              type: image
-              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              primary: true
-            - featured: false
-              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              type: image
-              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              primary: true
-            type: single
-            expiration_date: 2000-01-23T04:56:07.000+00:00
-            updated_at: 2024-05-21T18:09:17+00:00
-            base_price: 5
-            options:
-            - options
-            - options
-            currency: USD
-            id: 6276316
-            slug: slug
-            order: 6
-            image: image
-            variables:
-            - variables
-            - variables
-            total_price: 5
-            creator_meta_data: "{}"
-            user_limit: 1
-            sales_tax: 0
-            name: test package 101
-            vip_status: vip_status
-            category:
-              name: Packages
-              id: 2678660
-          slug: slug
-          active_tier:
-            package:
-              prorate_price: 0.8008282
-              disable_quantity: false
-              ident: pkg_12_456
-              description: <p>this is just a test. only a test. nothing more.</p>
-              discount: 0
-              disable_gifting: false
-              created_at: 2024-05-21T18:09:17+00:00
-              media:
-              - featured: false
-                name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-                type: image
-                url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-                primary: true
-              - featured: false
-                name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-                type: image
-                url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-                primary: true
-              type: single
-              expiration_date: 2000-01-23T04:56:07.000+00:00
-              updated_at: 2024-05-21T18:09:17+00:00
-              base_price: 5
-              options:
-              - options
-              - options
-              currency: USD
-              id: 6276316
-              slug: slug
-              order: 6
-              image: image
-              variables:
-              - variables
-              - variables
-              total_price: 5
-              creator_meta_data: "{}"
-              user_limit: 1
-              sales_tax: 0
-              name: test package 101
-              vip_status: vip_status
-              category:
-                name: Packages
-                id: 2678660
-            recurring_payment_reference: tbx-r-757925142
-            pending_downgrade_package:
-              name: Bronze
-              id: 6834820
-            username_id: username_id
-            created_at: 2025-05-14T13:48:56.000000Z
-            active: true
-            id: 40796
-            next_payment_date: 2025-06-14T13:48:56+00:00
-            status:
-              description: Active
-              id: 2
-          order: 1
-      properties:
-        data:
-          items:
-            $ref: '#/components/schemas/Category'
-          type: array
-    SingleCategoryResponse:
-      example:
-        data:
-          display_type: list
-          parent: "{}"
-          image_url: https://openapi-generator.tech
-          name: Test
-          tiered: false
-          description: description
-          dynamic: false
-          id: 2678660
-          packages:
-          - prorate_price: 0.8008282
-            disable_quantity: false
-            ident: pkg_12_456
-            description: <p>this is just a test. only a test. nothing more.</p>
-            discount: 0
-            disable_gifting: false
-            created_at: 2024-05-21T18:09:17+00:00
-            media:
-            - featured: false
-              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              type: image
-              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              primary: true
-            - featured: false
-              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              type: image
-              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              primary: true
-            type: single
-            expiration_date: 2000-01-23T04:56:07.000+00:00
-            updated_at: 2024-05-21T18:09:17+00:00
-            base_price: 5
-            options:
-            - options
-            - options
-            currency: USD
-            id: 6276316
-            slug: slug
-            order: 6
-            image: image
-            variables:
-            - variables
-            - variables
-            total_price: 5
-            creator_meta_data: "{}"
-            user_limit: 1
-            sales_tax: 0
-            name: test package 101
-            vip_status: vip_status
-            category:
-              name: Packages
-              id: 2678660
-          - prorate_price: 0.8008282
-            disable_quantity: false
-            ident: pkg_12_456
-            description: <p>this is just a test. only a test. nothing more.</p>
-            discount: 0
-            disable_gifting: false
-            created_at: 2024-05-21T18:09:17+00:00
-            media:
-            - featured: false
-              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              type: image
-              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              primary: true
-            - featured: false
-              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              type: image
-              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-              primary: true
-            type: single
-            expiration_date: 2000-01-23T04:56:07.000+00:00
-            updated_at: 2024-05-21T18:09:17+00:00
-            base_price: 5
-            options:
-            - options
-            - options
-            currency: USD
-            id: 6276316
-            slug: slug
-            order: 6
-            image: image
-            variables:
-            - variables
-            - variables
-            total_price: 5
-            creator_meta_data: "{}"
-            user_limit: 1
-            sales_tax: 0
-            name: test package 101
-            vip_status: vip_status
-            category:
-              name: Packages
-              id: 2678660
-          slug: slug
-          active_tier:
-            package:
-              prorate_price: 0.8008282
-              disable_quantity: false
-              ident: pkg_12_456
-              description: <p>this is just a test. only a test. nothing more.</p>
-              discount: 0
-              disable_gifting: false
-              created_at: 2024-05-21T18:09:17+00:00
-              media:
-              - featured: false
-                name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-                type: image
-                url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-                primary: true
-              - featured: false
-                name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-                type: image
-                url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-                primary: true
-              type: single
-              expiration_date: 2000-01-23T04:56:07.000+00:00
-              updated_at: 2024-05-21T18:09:17+00:00
-              base_price: 5
-              options:
-              - options
-              - options
-              currency: USD
-              id: 6276316
-              slug: slug
-              order: 6
-              image: image
-              variables:
-              - variables
-              - variables
-              total_price: 5
-              creator_meta_data: "{}"
-              user_limit: 1
-              sales_tax: 0
-              name: test package 101
-              vip_status: vip_status
-              category:
-                name: Packages
-                id: 2678660
-            recurring_payment_reference: tbx-r-757925142
-            pending_downgrade_package:
-              name: Bronze
-              id: 6834820
-            username_id: username_id
-            created_at: 2025-05-14T13:48:56.000000Z
-            active: true
-            id: 40796
-            next_payment_date: 2025-06-14T13:48:56+00:00
-            status:
-              description: Active
-              id: 2
-          order: 1
-      properties:
-        data:
-          $ref: '#/components/schemas/Category'
-    Category:
-      example:
-        display_type: list
-        parent: "{}"
-        image_url: https://openapi-generator.tech
-        name: Test
-        tiered: false
-        description: description
-        dynamic: false
-        id: 2678660
-        packages:
-        - prorate_price: 0.8008282
-          disable_quantity: false
-          ident: pkg_12_456
-          description: <p>this is just a test. only a test. nothing more.</p>
-          discount: 0
-          disable_gifting: false
-          created_at: 2024-05-21T18:09:17+00:00
-          media:
-          - featured: false
-            name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-            type: image
-            url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-            primary: true
-          - featured: false
-            name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-            type: image
-            url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-            primary: true
-          type: single
-          expiration_date: 2000-01-23T04:56:07.000+00:00
-          updated_at: 2024-05-21T18:09:17+00:00
-          base_price: 5
-          options:
-          - options
-          - options
-          currency: USD
-          id: 6276316
-          slug: slug
-          order: 6
-          image: image
-          variables:
-          - variables
-          - variables
-          total_price: 5
-          creator_meta_data: "{}"
-          user_limit: 1
-          sales_tax: 0
-          name: test package 101
-          vip_status: vip_status
-          category:
-            name: Packages
-            id: 2678660
-        - prorate_price: 0.8008282
-          disable_quantity: false
-          ident: pkg_12_456
-          description: <p>this is just a test. only a test. nothing more.</p>
-          discount: 0
-          disable_gifting: false
-          created_at: 2024-05-21T18:09:17+00:00
-          media:
-          - featured: false
-            name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-            type: image
-            url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-            primary: true
-          - featured: false
-            name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-            type: image
-            url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-            primary: true
-          type: single
-          expiration_date: 2000-01-23T04:56:07.000+00:00
-          updated_at: 2024-05-21T18:09:17+00:00
-          base_price: 5
-          options:
-          - options
-          - options
-          currency: USD
-          id: 6276316
-          slug: slug
-          order: 6
-          image: image
-          variables:
-          - variables
-          - variables
-          total_price: 5
-          creator_meta_data: "{}"
-          user_limit: 1
-          sales_tax: 0
-          name: test package 101
-          vip_status: vip_status
-          category:
-            name: Packages
-            id: 2678660
-        slug: slug
-        active_tier:
-          package:
+          - purchasable: true
             prorate_price: 0.8008282
             disable_quantity: false
             ident: pkg_12_456
@@ -2796,10 +2563,586 @@ components:
             user_limit: 1
             sales_tax: 0
             name: test package 101
-            vip_status: vip_status
+            vip_status: locked
             category:
               name: Packages
               id: 2678660
+            milestone_status: locked
+          - purchasable: true
+            prorate_price: 0.8008282
+            disable_quantity: false
+            ident: pkg_12_456
+            description: <p>this is just a test. only a test. nothing more.</p>
+            discount: 0
+            disable_gifting: false
+            created_at: 2024-05-21T18:09:17+00:00
+            media:
+            - featured: false
+              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              type: image
+              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              primary: true
+            - featured: false
+              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              type: image
+              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              primary: true
+            type: single
+            expiration_date: 2000-01-23T04:56:07.000+00:00
+            updated_at: 2024-05-21T18:09:17+00:00
+            base_price: 5
+            options:
+            - options
+            - options
+            currency: USD
+            id: 6276316
+            slug: slug
+            order: 6
+            image: image
+            variables:
+            - variables
+            - variables
+            total_price: 5
+            creator_meta_data: "{}"
+            user_limit: 1
+            sales_tax: 0
+            name: test package 101
+            vip_status: locked
+            category:
+              name: Packages
+              id: 2678660
+            milestone_status: locked
+          slug: slug
+          active_tier:
+            package:
+              purchasable: true
+              prorate_price: 0.8008282
+              disable_quantity: false
+              ident: pkg_12_456
+              description: <p>this is just a test. only a test. nothing more.</p>
+              discount: 0
+              disable_gifting: false
+              created_at: 2024-05-21T18:09:17+00:00
+              media:
+              - featured: false
+                name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+                type: image
+                url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+                primary: true
+              - featured: false
+                name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+                type: image
+                url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+                primary: true
+              type: single
+              expiration_date: 2000-01-23T04:56:07.000+00:00
+              updated_at: 2024-05-21T18:09:17+00:00
+              base_price: 5
+              options:
+              - options
+              - options
+              currency: USD
+              id: 6276316
+              slug: slug
+              order: 6
+              image: image
+              variables:
+              - variables
+              - variables
+              total_price: 5
+              creator_meta_data: "{}"
+              user_limit: 1
+              sales_tax: 0
+              name: test package 101
+              vip_status: locked
+              category:
+                name: Packages
+                id: 2678660
+              milestone_status: locked
+            recurring_payment_reference: tbx-r-757925142
+            pending_downgrade_package:
+              name: Bronze
+              id: 6834820
+            username_id: username_id
+            created_at: 2025-05-14T13:48:56.000000Z
+            active: true
+            id: 40796
+            next_payment_date: 2025-06-14T13:48:56+00:00
+            status:
+              description: Active
+              id: 2
+          order: 1
+        - display_type: list
+          parent: "{}"
+          image_url: https://openapi-generator.tech
+          name: Test
+          tiered: false
+          description: description
+          dynamic: false
+          id: 2678660
+          packages:
+          - purchasable: true
+            prorate_price: 0.8008282
+            disable_quantity: false
+            ident: pkg_12_456
+            description: <p>this is just a test. only a test. nothing more.</p>
+            discount: 0
+            disable_gifting: false
+            created_at: 2024-05-21T18:09:17+00:00
+            media:
+            - featured: false
+              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              type: image
+              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              primary: true
+            - featured: false
+              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              type: image
+              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              primary: true
+            type: single
+            expiration_date: 2000-01-23T04:56:07.000+00:00
+            updated_at: 2024-05-21T18:09:17+00:00
+            base_price: 5
+            options:
+            - options
+            - options
+            currency: USD
+            id: 6276316
+            slug: slug
+            order: 6
+            image: image
+            variables:
+            - variables
+            - variables
+            total_price: 5
+            creator_meta_data: "{}"
+            user_limit: 1
+            sales_tax: 0
+            name: test package 101
+            vip_status: locked
+            category:
+              name: Packages
+              id: 2678660
+            milestone_status: locked
+          - purchasable: true
+            prorate_price: 0.8008282
+            disable_quantity: false
+            ident: pkg_12_456
+            description: <p>this is just a test. only a test. nothing more.</p>
+            discount: 0
+            disable_gifting: false
+            created_at: 2024-05-21T18:09:17+00:00
+            media:
+            - featured: false
+              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              type: image
+              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              primary: true
+            - featured: false
+              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              type: image
+              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              primary: true
+            type: single
+            expiration_date: 2000-01-23T04:56:07.000+00:00
+            updated_at: 2024-05-21T18:09:17+00:00
+            base_price: 5
+            options:
+            - options
+            - options
+            currency: USD
+            id: 6276316
+            slug: slug
+            order: 6
+            image: image
+            variables:
+            - variables
+            - variables
+            total_price: 5
+            creator_meta_data: "{}"
+            user_limit: 1
+            sales_tax: 0
+            name: test package 101
+            vip_status: locked
+            category:
+              name: Packages
+              id: 2678660
+            milestone_status: locked
+          slug: slug
+          active_tier:
+            package:
+              purchasable: true
+              prorate_price: 0.8008282
+              disable_quantity: false
+              ident: pkg_12_456
+              description: <p>this is just a test. only a test. nothing more.</p>
+              discount: 0
+              disable_gifting: false
+              created_at: 2024-05-21T18:09:17+00:00
+              media:
+              - featured: false
+                name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+                type: image
+                url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+                primary: true
+              - featured: false
+                name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+                type: image
+                url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+                primary: true
+              type: single
+              expiration_date: 2000-01-23T04:56:07.000+00:00
+              updated_at: 2024-05-21T18:09:17+00:00
+              base_price: 5
+              options:
+              - options
+              - options
+              currency: USD
+              id: 6276316
+              slug: slug
+              order: 6
+              image: image
+              variables:
+              - variables
+              - variables
+              total_price: 5
+              creator_meta_data: "{}"
+              user_limit: 1
+              sales_tax: 0
+              name: test package 101
+              vip_status: locked
+              category:
+                name: Packages
+                id: 2678660
+              milestone_status: locked
+            recurring_payment_reference: tbx-r-757925142
+            pending_downgrade_package:
+              name: Bronze
+              id: 6834820
+            username_id: username_id
+            created_at: 2025-05-14T13:48:56.000000Z
+            active: true
+            id: 40796
+            next_payment_date: 2025-06-14T13:48:56+00:00
+            status:
+              description: Active
+              id: 2
+          order: 1
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/Category'
+          type: array
+    SingleCategoryResponse:
+      example:
+        data:
+          display_type: list
+          parent: "{}"
+          image_url: https://openapi-generator.tech
+          name: Test
+          tiered: false
+          description: description
+          dynamic: false
+          id: 2678660
+          packages:
+          - purchasable: true
+            prorate_price: 0.8008282
+            disable_quantity: false
+            ident: pkg_12_456
+            description: <p>this is just a test. only a test. nothing more.</p>
+            discount: 0
+            disable_gifting: false
+            created_at: 2024-05-21T18:09:17+00:00
+            media:
+            - featured: false
+              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              type: image
+              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              primary: true
+            - featured: false
+              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              type: image
+              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              primary: true
+            type: single
+            expiration_date: 2000-01-23T04:56:07.000+00:00
+            updated_at: 2024-05-21T18:09:17+00:00
+            base_price: 5
+            options:
+            - options
+            - options
+            currency: USD
+            id: 6276316
+            slug: slug
+            order: 6
+            image: image
+            variables:
+            - variables
+            - variables
+            total_price: 5
+            creator_meta_data: "{}"
+            user_limit: 1
+            sales_tax: 0
+            name: test package 101
+            vip_status: locked
+            category:
+              name: Packages
+              id: 2678660
+            milestone_status: locked
+          - purchasable: true
+            prorate_price: 0.8008282
+            disable_quantity: false
+            ident: pkg_12_456
+            description: <p>this is just a test. only a test. nothing more.</p>
+            discount: 0
+            disable_gifting: false
+            created_at: 2024-05-21T18:09:17+00:00
+            media:
+            - featured: false
+              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              type: image
+              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              primary: true
+            - featured: false
+              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              type: image
+              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              primary: true
+            type: single
+            expiration_date: 2000-01-23T04:56:07.000+00:00
+            updated_at: 2024-05-21T18:09:17+00:00
+            base_price: 5
+            options:
+            - options
+            - options
+            currency: USD
+            id: 6276316
+            slug: slug
+            order: 6
+            image: image
+            variables:
+            - variables
+            - variables
+            total_price: 5
+            creator_meta_data: "{}"
+            user_limit: 1
+            sales_tax: 0
+            name: test package 101
+            vip_status: locked
+            category:
+              name: Packages
+              id: 2678660
+            milestone_status: locked
+          slug: slug
+          active_tier:
+            package:
+              purchasable: true
+              prorate_price: 0.8008282
+              disable_quantity: false
+              ident: pkg_12_456
+              description: <p>this is just a test. only a test. nothing more.</p>
+              discount: 0
+              disable_gifting: false
+              created_at: 2024-05-21T18:09:17+00:00
+              media:
+              - featured: false
+                name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+                type: image
+                url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+                primary: true
+              - featured: false
+                name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+                type: image
+                url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+                primary: true
+              type: single
+              expiration_date: 2000-01-23T04:56:07.000+00:00
+              updated_at: 2024-05-21T18:09:17+00:00
+              base_price: 5
+              options:
+              - options
+              - options
+              currency: USD
+              id: 6276316
+              slug: slug
+              order: 6
+              image: image
+              variables:
+              - variables
+              - variables
+              total_price: 5
+              creator_meta_data: "{}"
+              user_limit: 1
+              sales_tax: 0
+              name: test package 101
+              vip_status: locked
+              category:
+                name: Packages
+                id: 2678660
+              milestone_status: locked
+            recurring_payment_reference: tbx-r-757925142
+            pending_downgrade_package:
+              name: Bronze
+              id: 6834820
+            username_id: username_id
+            created_at: 2025-05-14T13:48:56.000000Z
+            active: true
+            id: 40796
+            next_payment_date: 2025-06-14T13:48:56+00:00
+            status:
+              description: Active
+              id: 2
+          order: 1
+      properties:
+        data:
+          $ref: '#/components/schemas/Category'
+    Category:
+      example:
+        display_type: list
+        parent: "{}"
+        image_url: https://openapi-generator.tech
+        name: Test
+        tiered: false
+        description: description
+        dynamic: false
+        id: 2678660
+        packages:
+        - purchasable: true
+          prorate_price: 0.8008282
+          disable_quantity: false
+          ident: pkg_12_456
+          description: <p>this is just a test. only a test. nothing more.</p>
+          discount: 0
+          disable_gifting: false
+          created_at: 2024-05-21T18:09:17+00:00
+          media:
+          - featured: false
+            name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+            type: image
+            url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+            primary: true
+          - featured: false
+            name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+            type: image
+            url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+            primary: true
+          type: single
+          expiration_date: 2000-01-23T04:56:07.000+00:00
+          updated_at: 2024-05-21T18:09:17+00:00
+          base_price: 5
+          options:
+          - options
+          - options
+          currency: USD
+          id: 6276316
+          slug: slug
+          order: 6
+          image: image
+          variables:
+          - variables
+          - variables
+          total_price: 5
+          creator_meta_data: "{}"
+          user_limit: 1
+          sales_tax: 0
+          name: test package 101
+          vip_status: locked
+          category:
+            name: Packages
+            id: 2678660
+          milestone_status: locked
+        - purchasable: true
+          prorate_price: 0.8008282
+          disable_quantity: false
+          ident: pkg_12_456
+          description: <p>this is just a test. only a test. nothing more.</p>
+          discount: 0
+          disable_gifting: false
+          created_at: 2024-05-21T18:09:17+00:00
+          media:
+          - featured: false
+            name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+            type: image
+            url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+            primary: true
+          - featured: false
+            name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+            type: image
+            url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+            primary: true
+          type: single
+          expiration_date: 2000-01-23T04:56:07.000+00:00
+          updated_at: 2024-05-21T18:09:17+00:00
+          base_price: 5
+          options:
+          - options
+          - options
+          currency: USD
+          id: 6276316
+          slug: slug
+          order: 6
+          image: image
+          variables:
+          - variables
+          - variables
+          total_price: 5
+          creator_meta_data: "{}"
+          user_limit: 1
+          sales_tax: 0
+          name: test package 101
+          vip_status: locked
+          category:
+            name: Packages
+            id: 2678660
+          milestone_status: locked
+        slug: slug
+        active_tier:
+          package:
+            purchasable: true
+            prorate_price: 0.8008282
+            disable_quantity: false
+            ident: pkg_12_456
+            description: <p>this is just a test. only a test. nothing more.</p>
+            discount: 0
+            disable_gifting: false
+            created_at: 2024-05-21T18:09:17+00:00
+            media:
+            - featured: false
+              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              type: image
+              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              primary: true
+            - featured: false
+              name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              type: image
+              url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+              primary: true
+            type: single
+            expiration_date: 2000-01-23T04:56:07.000+00:00
+            updated_at: 2024-05-21T18:09:17+00:00
+            base_price: 5
+            options:
+            - options
+            - options
+            currency: USD
+            id: 6276316
+            slug: slug
+            order: 6
+            image: image
+            variables:
+            - variables
+            - variables
+            total_price: 5
+            creator_meta_data: "{}"
+            user_limit: 1
+            sales_tax: 0
+            name: test package 101
+            vip_status: locked
+            category:
+              name: Packages
+              id: 2678660
+            milestone_status: locked
           recurring_payment_reference: tbx-r-757925142
           pending_downgrade_package:
             name: Bronze
@@ -2872,98 +3215,7 @@ components:
     PackageResponse:
       example:
         data:
-        - prorate_price: 0.8008282
-          disable_quantity: false
-          ident: pkg_12_456
-          description: <p>this is just a test. only a test. nothing more.</p>
-          discount: 0
-          disable_gifting: false
-          created_at: 2024-05-21T18:09:17+00:00
-          media:
-          - featured: false
-            name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-            type: image
-            url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-            primary: true
-          - featured: false
-            name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-            type: image
-            url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-            primary: true
-          type: single
-          expiration_date: 2000-01-23T04:56:07.000+00:00
-          updated_at: 2024-05-21T18:09:17+00:00
-          base_price: 5
-          options:
-          - options
-          - options
-          currency: USD
-          id: 6276316
-          slug: slug
-          order: 6
-          image: image
-          variables:
-          - variables
-          - variables
-          total_price: 5
-          creator_meta_data: "{}"
-          user_limit: 1
-          sales_tax: 0
-          name: test package 101
-          vip_status: vip_status
-          category:
-            name: Packages
-            id: 2678660
-        - prorate_price: 0.8008282
-          disable_quantity: false
-          ident: pkg_12_456
-          description: <p>this is just a test. only a test. nothing more.</p>
-          discount: 0
-          disable_gifting: false
-          created_at: 2024-05-21T18:09:17+00:00
-          media:
-          - featured: false
-            name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-            type: image
-            url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-            primary: true
-          - featured: false
-            name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-            type: image
-            url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
-            primary: true
-          type: single
-          expiration_date: 2000-01-23T04:56:07.000+00:00
-          updated_at: 2024-05-21T18:09:17+00:00
-          base_price: 5
-          options:
-          - options
-          - options
-          currency: USD
-          id: 6276316
-          slug: slug
-          order: 6
-          image: image
-          variables:
-          - variables
-          - variables
-          total_price: 5
-          creator_meta_data: "{}"
-          user_limit: 1
-          sales_tax: 0
-          name: test package 101
-          vip_status: vip_status
-          category:
-            name: Packages
-            id: 2678660
-      properties:
-        data:
-          items:
-            $ref: '#/components/schemas/Package'
-          type: array
-    SinglePackageResponse:
-      example:
-        data:
+        - purchasable: true
           prorate_price: 0.8008282
           disable_quantity: false
           ident: pkg_12_456
@@ -3002,15 +3254,113 @@ components:
           user_limit: 1
           sales_tax: 0
           name: test package 101
-          vip_status: vip_status
+          vip_status: locked
           category:
             name: Packages
             id: 2678660
+          milestone_status: locked
+        - purchasable: true
+          prorate_price: 0.8008282
+          disable_quantity: false
+          ident: pkg_12_456
+          description: <p>this is just a test. only a test. nothing more.</p>
+          discount: 0
+          disable_gifting: false
+          created_at: 2024-05-21T18:09:17+00:00
+          media:
+          - featured: false
+            name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+            type: image
+            url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+            primary: true
+          - featured: false
+            name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+            type: image
+            url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+            primary: true
+          type: single
+          expiration_date: 2000-01-23T04:56:07.000+00:00
+          updated_at: 2024-05-21T18:09:17+00:00
+          base_price: 5
+          options:
+          - options
+          - options
+          currency: USD
+          id: 6276316
+          slug: slug
+          order: 6
+          image: image
+          variables:
+          - variables
+          - variables
+          total_price: 5
+          creator_meta_data: "{}"
+          user_limit: 1
+          sales_tax: 0
+          name: test package 101
+          vip_status: locked
+          category:
+            name: Packages
+            id: 2678660
+          milestone_status: locked
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/Package'
+          type: array
+    SinglePackageResponse:
+      example:
+        data:
+          purchasable: true
+          prorate_price: 0.8008282
+          disable_quantity: false
+          ident: pkg_12_456
+          description: <p>this is just a test. only a test. nothing more.</p>
+          discount: 0
+          disable_gifting: false
+          created_at: 2024-05-21T18:09:17+00:00
+          media:
+          - featured: false
+            name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+            type: image
+            url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+            primary: true
+          - featured: false
+            name: e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+            type: image
+            url: https://dunb17ur4ymx4.cloudfront.net/packages/images/e875d1010b2edb7f8c376728ab9dedfffe5bd012.jpg
+            primary: true
+          type: single
+          expiration_date: 2000-01-23T04:56:07.000+00:00
+          updated_at: 2024-05-21T18:09:17+00:00
+          base_price: 5
+          options:
+          - options
+          - options
+          currency: USD
+          id: 6276316
+          slug: slug
+          order: 6
+          image: image
+          variables:
+          - variables
+          - variables
+          total_price: 5
+          creator_meta_data: "{}"
+          user_limit: 1
+          sales_tax: 0
+          name: test package 101
+          vip_status: locked
+          category:
+            name: Packages
+            id: 2678660
+          milestone_status: locked
       properties:
         data:
           $ref: '#/components/schemas/Package'
     Package:
       example:
+        purchasable: true
         prorate_price: 0.8008282
         disable_quantity: false
         ident: pkg_12_456
@@ -3049,10 +3399,11 @@ components:
         user_limit: 1
         sales_tax: 0
         name: test package 101
-        vip_status: vip_status
+        vip_status: locked
         category:
           name: Packages
           id: 2678660
+        milestone_status: locked
       properties:
         id:
           description: The package's numeric ID. For external packages this is synthetic;
@@ -3147,12 +3498,43 @@ components:
             It has the form `{prefix}_{categoryId}_{id}`, where `prefix` is `pkg` (standard), `dyn` (dynamic, numeric id) or `ext` (external, e.g. `ext_10_{asset-uuid}` for INTRACT, with the provider's identifier URL-encoded).
           example: pkg_12_456
           type: string
-        vip_status:
-          description: "The package's VIP status. Only `null` has been observed so\
-            \ far, so the non-null type is unconfirmed."
-          type: string
+        milestone_status:
+          description: |-
+            The package's state in the store's Milestones program for the requesting player. Null when the package is not a reward in the active program (or there is no active program). Not returned on dynamic or external packages.
+
+            - `locked`: the player has not reached the reward's milestone. A locked `exclusive` or `unlocked` reward can't be added to the basket; a locked `free` or `discount` reward can, at its regular price.
+            - `available`: the milestone is reached and the reward can be used.
+            - `claimed`: an `exclusive` reward already bought this period or held in this basket (can't be added again), or a `free` or `discount` reward whose discounted purchase is complete this period (can be added again at its regular price).
+
+            Without an authenticated basket the player is treated as having no milestones.
+          enum:
+          - locked
+          - available
+          - claimed
+          - null
           nullable: true
+          type: string
           example: null
+        vip_status:
+          deprecated: true
+          description: "Deprecated alias of `milestone_status`, always the same value.\
+            \ Use `milestone_status`."
+          enum:
+          - locked
+          - available
+          - claimed
+          - null
+          nullable: true
+          type: string
+          example: null
+        purchasable:
+          description: |-
+            Whether the player can buy this package. Only returned when it has been worked out: when the request sets `purchasability=true` together with `basketIdent`, or when a Milestones reward blocks the package.
+
+            - False for a locked or claimed `exclusive` reward and a locked `unlocked` reward.
+            - With `purchasability=true`, also false for any other package whose `milestone_status` is `locked` or `claimed`, and (for an authenticated basket) when the player's purchase limits rule it out.
+          example: true
+          type: boolean
     BasketPackage:
       description: A package within an existing basket.
       example:
@@ -3235,6 +3617,7 @@ components:
     Tier:
       example:
         package:
+          purchasable: true
           prorate_price: 0.8008282
           disable_quantity: false
           ident: pkg_12_456
@@ -3273,10 +3656,11 @@ components:
           user_limit: 1
           sales_tax: 0
           name: test package 101
-          vip_status: vip_status
+          vip_status: locked
           category:
             name: Packages
             id: 2678660
+          milestone_status: locked
         recurring_payment_reference: tbx-r-757925142
         pending_downgrade_package:
           name: Bronze
@@ -4439,8 +4823,680 @@ components:
       - target
       - times_achieved
       - updated_at
+    MilestoneProgramResponse:
+      example:
+        data:
+          point_term: Points
+          next_period_start: 2026-12-01T00:00:00+00:00
+          description: Earn points on every purchase and unlock rewards.
+          expire_time: 2000-01-23T04:56:07.000+00:00
+          rolling_period: monthly
+          base_earning_rate: 10
+          free_package_points: 0
+          start_time: 2026-11-01T00:00:00+00:00
+          include_free_packages: false
+          name: Loyalty Rewards
+          id: 181
+          milestones:
+          - point_threshold: 500
+            image_url: https://openapi-generator.tech
+            name: Silver
+            id: 13
+            rewards:
+            - milestone_id: 13
+              id: 56
+              package_id: 101
+              discount_percentage: 0.8008281904610115
+              type: unlocked
+            - milestone_id: 13
+              id: 56
+              package_id: 101
+              discount_percentage: 0.8008281904610115
+              type: unlocked
+          - point_threshold: 500
+            image_url: https://openapi-generator.tech
+            name: Silver
+            id: 13
+            rewards:
+            - milestone_id: 13
+              id: 56
+              package_id: 101
+              discount_percentage: 0.8008281904610115
+              type: unlocked
+            - milestone_id: 13
+              id: 56
+              package_id: 101
+              discount_percentage: 0.8008281904610115
+              type: unlocked
+          current_period_start: 2026-11-01T00:00:00+00:00
+          status: active
+      properties:
+        data:
+          $ref: '#/components/schemas/MilestoneProgram'
+      required:
+      - data
+    MilestoneProgram:
+      description: A store's Milestones (loyalty) program.
+      example:
+        point_term: Points
+        next_period_start: 2026-12-01T00:00:00+00:00
+        description: Earn points on every purchase and unlock rewards.
+        expire_time: 2000-01-23T04:56:07.000+00:00
+        rolling_period: monthly
+        base_earning_rate: 10
+        free_package_points: 0
+        start_time: 2026-11-01T00:00:00+00:00
+        include_free_packages: false
+        name: Loyalty Rewards
+        id: 181
+        milestones:
+        - point_threshold: 500
+          image_url: https://openapi-generator.tech
+          name: Silver
+          id: 13
+          rewards:
+          - milestone_id: 13
+            id: 56
+            package_id: 101
+            discount_percentage: 0.8008281904610115
+            type: unlocked
+          - milestone_id: 13
+            id: 56
+            package_id: 101
+            discount_percentage: 0.8008281904610115
+            type: unlocked
+        - point_threshold: 500
+          image_url: https://openapi-generator.tech
+          name: Silver
+          id: 13
+          rewards:
+          - milestone_id: 13
+            id: 56
+            package_id: 101
+            discount_percentage: 0.8008281904610115
+            type: unlocked
+          - milestone_id: 13
+            id: 56
+            package_id: 101
+            discount_percentage: 0.8008281904610115
+            type: unlocked
+        current_period_start: 2026-11-01T00:00:00+00:00
+        status: active
+      properties:
+        id:
+          example: 181
+          type: integer
+        name:
+          example: Loyalty Rewards
+          type: string
+        description:
+          example: Earn points on every purchase and unlock rewards.
+          nullable: true
+          type: string
+        point_term:
+          description: "What the store calls its points, for display."
+          example: Points
+          type: string
+        base_earning_rate:
+          description: Points earned per unit of the store's currency spent. Null
+            only if the program has no configuration in effect yet.
+          example: 10
+          nullable: true
+          type: number
+        include_free_packages:
+          description: Whether free packages earn points. Null only if the program
+            has no configuration in effect yet.
+          example: false
+          nullable: true
+          type: boolean
+        free_package_points:
+          description: Points earned for each free package when `include_free_packages`
+            is true. Null only if the program has no configuration in effect yet.
+          example: 0
+          nullable: true
+          type: integer
+        start_time:
+          description: When the program starts. Null means it has no start date.
+          example: 2026-11-01T00:00:00+00:00
+          format: date-time
+          nullable: true
+          type: string
+        expire_time:
+          description: When the program ends. Null means it has no end date.
+          format: date-time
+          nullable: true
+          type: string
+          example: null
+        status:
+          description: "The program's status. Always `active` on these endpoints,\
+            \ which only return the active program."
+          enum:
+          - draft
+          - active
+          - stopped
+          example: active
+          type: string
+        rolling_period:
+          description: How often points reset. Null for a one-off campaign that ends
+            at the end of its month instead of rolling over.
+          enum:
+          - monthly
+          - annually
+          - null
+          example: monthly
+          nullable: true
+          type: string
+        current_period_start:
+          description: Start of the current period (UTC). Points and claims count
+            from here. This can be partway through a month if the store reset points.
+          example: 2026-11-01T00:00:00+00:00
+          format: date-time
+          type: string
+        next_period_start:
+          description: When points next reset (UTC). Null when `rolling_period` is
+            null.
+          example: 2026-12-01T00:00:00+00:00
+          format: date-time
+          nullable: true
+          type: string
+        milestones:
+          description: "The program's milestones, sorted by `point_threshold`, lowest\
+            \ first. Empty if the program has no configuration in effect yet."
+          items:
+            $ref: '#/components/schemas/Milestone'
+          type: array
+      required:
+      - base_earning_rate
+      - current_period_start
+      - description
+      - expire_time
+      - free_package_points
+      - id
+      - include_free_packages
+      - milestones
+      - name
+      - next_period_start
+      - point_term
+      - rolling_period
+      - start_time
+      - status
+    Milestone:
+      description: A points threshold in a Milestones program and the rewards it opens
+        up.
+      example:
+        point_threshold: 500
+        image_url: https://openapi-generator.tech
+        name: Silver
+        id: 13
+        rewards:
+        - milestone_id: 13
+          id: 56
+          package_id: 101
+          discount_percentage: 0.8008281904610115
+          type: unlocked
+        - milestone_id: 13
+          id: 56
+          package_id: 101
+          discount_percentage: 0.8008281904610115
+          type: unlocked
+      properties:
+        id:
+          example: 13
+          type: integer
+        name:
+          example: Silver
+          type: string
+        image_url:
+          format: uri
+          nullable: true
+          type: string
+          example: null
+        point_threshold:
+          description: Points needed in the current period to reach this milestone.
+          example: 500
+          minimum: 0
+          type: integer
+        rewards:
+          description: Rewards for reaching this milestone. Rewards whose package
+            has been removed or disabled are left out.
+          items:
+            $ref: '#/components/schemas/MilestoneReward'
+          type: array
+      required:
+      - id
+      - image_url
+      - name
+      - point_threshold
+      - rewards
+    MilestoneReward:
+      description: A package reward on a milestone.
+      example:
+        milestone_id: 13
+        id: 56
+        package_id: 101
+        discount_percentage: 0.8008281904610115
+        type: unlocked
+      properties:
+        id:
+          example: 56
+          type: integer
+        milestone_id:
+          description: The milestone this reward belongs to.
+          example: 13
+          type: integer
+        package_id:
+          description: The numeric ID of the rewarded package.
+          example: 101
+          type: integer
+        type:
+          description: |-
+            What reaching the milestone gives the player:
+
+            - `free`: the package is free, once per period.
+            - `unlocked`: the package can only be bought once the milestone is reached.
+            - `exclusive`: the package can only be bought once the milestone is reached, and only once per period.
+            - `discount`: a partial discount of `discount_percentage`, once per period. Can't be set up in the control panel; only returned for older rewards.
+          enum:
+          - free
+          - unlocked
+          - exclusive
+          - discount
+          example: unlocked
+          type: string
+        discount_percentage:
+          description: "The discount on the package, as a percentage. 100 for `free`,\
+            \ the discount for `discount`, null for `unlocked` and `exclusive`."
+          nullable: true
+          type: number
+          example: null
+      required:
+      - discount_percentage
+      - id
+      - milestone_id
+      - package_id
+      - type
+    MilestoneProgressResponse:
+      example:
+        data:
+          milestone_reached_at: 2026-11-14T18:22:05+00:00
+          point_balance: 620
+          available_rewards:
+          - milestone_id: 13
+            id: 56
+            package_id: 101
+            discount_percentage: 0.8008281904610115
+            type: unlocked
+          - milestone_id: 13
+            id: 56
+            package_id: 101
+            discount_percentage: 0.8008281904610115
+            type: unlocked
+          locked_rewards:
+          - milestone_id: 13
+            id: 56
+            package_id: 101
+            discount_percentage: 0.8008281904610115
+            type: unlocked
+          - milestone_id: 13
+            id: 56
+            package_id: 101
+            discount_percentage: 0.8008281904610115
+            type: unlocked
+          username_id: "76561198000000000"
+          program:
+            point_term: Points
+            next_period_start: 2026-12-01T00:00:00+00:00
+            description: Earn points on every purchase and unlock rewards.
+            expire_time: 2000-01-23T04:56:07.000+00:00
+            rolling_period: monthly
+            base_earning_rate: 10
+            free_package_points: 0
+            start_time: 2026-11-01T00:00:00+00:00
+            include_free_packages: false
+            name: Loyalty Rewards
+            id: 181
+            milestones:
+            - point_threshold: 500
+              image_url: https://openapi-generator.tech
+              name: Silver
+              id: 13
+              rewards:
+              - milestone_id: 13
+                id: 56
+                package_id: 101
+                discount_percentage: 0.8008281904610115
+                type: unlocked
+              - milestone_id: 13
+                id: 56
+                package_id: 101
+                discount_percentage: 0.8008281904610115
+                type: unlocked
+            - point_threshold: 500
+              image_url: https://openapi-generator.tech
+              name: Silver
+              id: 13
+              rewards:
+              - milestone_id: 13
+                id: 56
+                package_id: 101
+                discount_percentage: 0.8008281904610115
+                type: unlocked
+              - milestone_id: 13
+                id: 56
+                package_id: 101
+                discount_percentage: 0.8008281904610115
+                type: unlocked
+            current_period_start: 2026-11-01T00:00:00+00:00
+            status: active
+          current_milestone:
+            point_threshold: 500
+            image_url: https://openapi-generator.tech
+            name: Silver
+            id: 13
+            rewards:
+            - milestone_id: 13
+              id: 56
+              package_id: 101
+              discount_percentage: 0.8008281904610115
+              type: unlocked
+            - milestone_id: 13
+              id: 56
+              package_id: 101
+              discount_percentage: 0.8008281904610115
+              type: unlocked
+          claimed_rewards:
+          - milestone_id: 13
+            id: 56
+            package_id: 101
+            discount_percentage: 0.8008281904610115
+            type: unlocked
+          - milestone_id: 13
+            id: 56
+            package_id: 101
+            discount_percentage: 0.8008281904610115
+            type: unlocked
+          next_milestone:
+            point_threshold: 500
+            image_url: https://openapi-generator.tech
+            name: Silver
+            id: 13
+            rewards:
+            - milestone_id: 13
+              id: 56
+              package_id: 101
+              discount_percentage: 0.8008281904610115
+              type: unlocked
+            - milestone_id: 13
+              id: 56
+              package_id: 101
+              discount_percentage: 0.8008281904610115
+              type: unlocked
+          points_to_next_milestone: 880
+      properties:
+        data:
+          $ref: '#/components/schemas/MilestoneProgress'
+      required:
+      - data
+    MilestoneProgress:
+      description: A player's progress in the current period of the store's Milestones
+        program.
+      example:
+        milestone_reached_at: 2026-11-14T18:22:05+00:00
+        point_balance: 620
+        available_rewards:
+        - milestone_id: 13
+          id: 56
+          package_id: 101
+          discount_percentage: 0.8008281904610115
+          type: unlocked
+        - milestone_id: 13
+          id: 56
+          package_id: 101
+          discount_percentage: 0.8008281904610115
+          type: unlocked
+        locked_rewards:
+        - milestone_id: 13
+          id: 56
+          package_id: 101
+          discount_percentage: 0.8008281904610115
+          type: unlocked
+        - milestone_id: 13
+          id: 56
+          package_id: 101
+          discount_percentage: 0.8008281904610115
+          type: unlocked
+        username_id: "76561198000000000"
+        program:
+          point_term: Points
+          next_period_start: 2026-12-01T00:00:00+00:00
+          description: Earn points on every purchase and unlock rewards.
+          expire_time: 2000-01-23T04:56:07.000+00:00
+          rolling_period: monthly
+          base_earning_rate: 10
+          free_package_points: 0
+          start_time: 2026-11-01T00:00:00+00:00
+          include_free_packages: false
+          name: Loyalty Rewards
+          id: 181
+          milestones:
+          - point_threshold: 500
+            image_url: https://openapi-generator.tech
+            name: Silver
+            id: 13
+            rewards:
+            - milestone_id: 13
+              id: 56
+              package_id: 101
+              discount_percentage: 0.8008281904610115
+              type: unlocked
+            - milestone_id: 13
+              id: 56
+              package_id: 101
+              discount_percentage: 0.8008281904610115
+              type: unlocked
+          - point_threshold: 500
+            image_url: https://openapi-generator.tech
+            name: Silver
+            id: 13
+            rewards:
+            - milestone_id: 13
+              id: 56
+              package_id: 101
+              discount_percentage: 0.8008281904610115
+              type: unlocked
+            - milestone_id: 13
+              id: 56
+              package_id: 101
+              discount_percentage: 0.8008281904610115
+              type: unlocked
+          current_period_start: 2026-11-01T00:00:00+00:00
+          status: active
+        current_milestone:
+          point_threshold: 500
+          image_url: https://openapi-generator.tech
+          name: Silver
+          id: 13
+          rewards:
+          - milestone_id: 13
+            id: 56
+            package_id: 101
+            discount_percentage: 0.8008281904610115
+            type: unlocked
+          - milestone_id: 13
+            id: 56
+            package_id: 101
+            discount_percentage: 0.8008281904610115
+            type: unlocked
+        claimed_rewards:
+        - milestone_id: 13
+          id: 56
+          package_id: 101
+          discount_percentage: 0.8008281904610115
+          type: unlocked
+        - milestone_id: 13
+          id: 56
+          package_id: 101
+          discount_percentage: 0.8008281904610115
+          type: unlocked
+        next_milestone:
+          point_threshold: 500
+          image_url: https://openapi-generator.tech
+          name: Silver
+          id: 13
+          rewards:
+          - milestone_id: 13
+            id: 56
+            package_id: 101
+            discount_percentage: 0.8008281904610115
+            type: unlocked
+          - milestone_id: 13
+            id: 56
+            package_id: 101
+            discount_percentage: 0.8008281904610115
+            type: unlocked
+        points_to_next_milestone: 880
+      properties:
+        program:
+          $ref: '#/components/schemas/MilestoneProgram'
+        username_id:
+          description: The platform ID of the basket's authenticated player.
+          example: "76561198000000000"
+          type: string
+        current_milestone:
+          $ref: '#/components/schemas/Milestone'
+        next_milestone:
+          $ref: '#/components/schemas/Milestone'
+        point_balance:
+          description: Points earned in the current period.
+          example: 620
+          minimum: 0
+          type: integer
+        points_to_next_milestone:
+          description: Points still needed to reach `next_milestone`. Null when `next_milestone`
+            is null.
+          example: 880
+          minimum: 1
+          nullable: true
+          type: integer
+        available_rewards:
+          description: Rewards on reached milestones that the player can still use
+            this period.
+          items:
+            $ref: '#/components/schemas/MilestoneReward'
+          type: array
+        claimed_rewards:
+          description: "Rewards already used this period. An `exclusive` reward counts\
+            \ once bought, or while held in this basket. A `free` or `discount` reward\
+            \ counts once its purchase is complete."
+          items:
+            $ref: '#/components/schemas/MilestoneReward'
+          type: array
+        locked_rewards:
+          description: Rewards on milestones the player has not reached.
+          items:
+            $ref: '#/components/schemas/MilestoneReward'
+          type: array
+        milestone_reached_at:
+          description: "When the player reached `current_milestone` this period. Null\
+            \ when `current_milestone` is null, and for a player with no purchases\
+            \ yet this period (even if they hold a 0-point milestone)."
+          example: 2026-11-14T18:22:05+00:00
+          format: date-time
+          nullable: true
+          type: string
+      required:
+      - available_rewards
+      - claimed_rewards
+      - current_milestone
+      - locked_rewards
+      - milestone_reached_at
+      - next_milestone
+      - point_balance
+      - points_to_next_milestone
+      - program
+      - username_id
+    BasketMilestoneSummary:
+      description: "A short summary of the basket player's Milestones progress. Only\
+        \ returned by `getBasket`, and only when the basket has an authenticated player\
+        \ and the store has an active program. Use `getMilestoneProgress` for the\
+        \ full detail."
+      example:
+        current_milestone_id: 13
+        point_term: Points
+        point_balance: 620
+        next_milestone_id: 14
+        program_id: 181
+        points_to_next_milestone: 880
+      properties:
+        program_id:
+          example: 181
+          type: integer
+        point_term:
+          example: Points
+          type: string
+        point_balance:
+          example: 620
+          minimum: 0
+          type: integer
+        current_milestone_id:
+          description: The highest milestone at or below `point_balance`. Null if
+            none.
+          example: 13
+          nullable: true
+          type: integer
+        next_milestone_id:
+          description: The lowest milestone above `point_balance`. Null if the player
+            has reached the highest one.
+          example: 14
+          nullable: true
+          type: integer
+        points_to_next_milestone:
+          description: Points still needed to reach the next milestone. Null when
+            `next_milestone_id` is null.
+          example: 880
+          minimum: 1
+          nullable: true
+          type: integer
+      required:
+      - current_milestone_id
+      - next_milestone_id
+      - point_balance
+      - point_term
+      - points_to_next_milestone
+      - program_id
     createBasket_request:
       properties:
+        username:
+          description: The username of the player the basket is being created for.
+          example: Notch
+          maxLength: 255
+          type: string
+          nullable: true
+        username_id:
+          description: The platform ID of the player the basket is being created for.
+            Requires basic authentication (private key).
+          example: 069a79f4-44e9-4726-a5be-fca90e38aaf5
+          type: string
+          nullable: true
+        email:
+          description: The email address to associate with the basket.
+          example: player@example.com
+          format: email
+          type: string
+          nullable: true
+        email_immutable:
+          description: "If true, the user will not be able to change the email address\
+            \ during checkout."
+          example: false
+          type: boolean
+          nullable: true
+        ip_address:
+          description: The IP address of the user the basket is being created for.
+            Must be a valid IPv4 or IPv6 address. Requires basic authentication (private
+            key).
+          example: 127.0.0.1
+          type: string
+          nullable: true
         complete_url:
           description: A URL the user can return to when checkout is completed.
           example: https://example.tebex.io/thank-you

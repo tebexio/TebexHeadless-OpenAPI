@@ -1,3 +1,24 @@
+2.2.0
+-----
+**Added**
+
+- Milestones, the store's loyalty program: players earn points when they buy, and each points threshold they reach (a milestone) opens up rewards.
+  - getMilestoneProgram (`/milestones/program`): the store's active program with every milestone and its rewards. No authentication is required. Returns 404 when the store has no active program or the webstore token is unknown.
+    - Milestones are sorted by `point_threshold`, lowest first. Rewards whose package has been removed or disabled are left out.
+  - getMilestoneProgress (`/baskets/{basketIdent}/milestones/progress`): the basket player's points, current and next milestone, and every reward sorted into `available_rewards`, `claimed_rewards` or `locked_rewards` for the current period.
+    - The basket needs a player first (authenticate it, or create it with `username_id` using basic auth); otherwise it returns 401. `data` is null when the store has no active program.
+    - Returns 404 for an unknown basket or webstore token, 422 for a malformed basket ident and 400 for a basket from another webstore.
+  - Reward `type` is `free`, `unlocked` or `exclusive`. Older rewards can also be `discount`, a partial discount of `discount_percentage`.
+- Schemas: MilestoneProgramResponse, MilestoneProgram, Milestone, MilestoneReward, MilestoneProgressResponse, MilestoneProgress and BasketMilestoneSummary.
+- Package:
+  - `milestone_status` (nullable string: `locked`, `available` or `claimed`): the package's state in the Milestones program for the basket's player. Null when the package isn't a reward. Not returned on dynamic or external packages.
+  - `purchasable` (boolean): whether the player can buy the package. Only returned when the request sets `purchasability=true` with `basketIdent`, or when a Milestones reward blocks the package.
+- Basket: `milestone_summary` (BasketMilestoneSummary), returned by getBasket when the basket has an authenticated player and the store has an active program.
+
+**Changed**
+
+- Package: `vip_status` is deprecated. It is an alias of `milestone_status` and always has the same value; its type is now documented as `locked`, `available`, `claimed` or null.
+
 2.1.0
 -----
 **Added**
