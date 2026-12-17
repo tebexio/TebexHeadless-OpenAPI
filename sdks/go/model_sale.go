@@ -3,7 +3,7 @@ Tebex Headless API
 
 The headless API is designed for implementing your own store frontend with the data of your store. You are able to call the Headless API directly from a web browser (such as within an SPA), from a backend server, or in-game GUIs.
 
-API version: 2.1.0
+API version: 2.2.0
 Contact: tebex-integrations@overwolf.com
 */
 
@@ -12,10 +12,10 @@ Contact: tebex-integrations@overwolf.com
 package TebexHeadless
 
 import (
-	"bytes"
 	"encoding/json"
-	"fmt"
 	"time"
+	"bytes"
+	"fmt"
 )
 
 // checks if the Sale type satisfies the MappedNullable interface at compile time
@@ -23,13 +23,13 @@ var _ MappedNullable = &Sale{}
 
 // Sale struct for Sale
 type Sale struct {
-	Id   int32  `json:"id"`
+	Id int32 `json:"id"`
 	Name string `json:"name"`
 	// Start of the sale, ISO 8601 in UTC.
 	StartsAt time.Time `json:"starts_at"`
 	// End of the sale, ISO 8601 in UTC.
-	EndsAt    time.Time     `json:"ends_at"`
-	Discount  SaleDiscount  `json:"discount"`
+	EndsAt time.Time `json:"ends_at"`
+	Discount SaleDiscount `json:"discount"`
 	AppliesTo SaleAppliesTo `json:"applies_to"`
 	// Conditions a customer must meet for the sale to apply. Empty when the sale has none. `minimum_basket_value` can appear alongside `purchased_packages` or `lifetime_spend`.
 	Requirements []SaleRequirement `json:"requirements"`
@@ -230,7 +230,7 @@ func (o *Sale) SetRequirements(v []SaleRequirement) {
 }
 
 func (o Sale) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -268,10 +268,10 @@ func (o *Sale) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -327,3 +327,5 @@ func (v *NullableSale) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

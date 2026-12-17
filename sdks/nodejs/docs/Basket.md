@@ -25,5 +25,6 @@ Name | Type | Description | Notes
 **packages** | [**[BasketPackage]**](BasketPackage.md) |  | [optional] 
 **custom** | **Object** |  | [optional] 
 **links** | [**BasketLinks**](BasketLinks.md) |  | [optional] 
+**milestoneSummary** | [**BasketMilestoneSummary**](BasketMilestoneSummary.md) | Only returned by &#x60;getBasket&#x60;, when the basket has a player and the store has an active Milestones program. | [optional] 
 
 

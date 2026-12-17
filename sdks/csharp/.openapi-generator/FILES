@@ -13,6 +13,7 @@ docs/ApplyGiftCard200Response.md
 docs/Basket.md
 docs/BasketAuthResponseInner.md
 docs/BasketLinks.md
+docs/BasketMilestoneSummary.md
 docs/BasketPackage.md
 docs/BasketPackageInBasket.md
 docs/BasketResponse.md
@@ -38,6 +39,12 @@ docs/GiftCard.md
 docs/GiftcardBalanceData.md
 docs/GiftcardBalanceModule.md
 docs/HeadlessApi.md
+docs/Milestone.md
+docs/MilestoneProgram.md
+docs/MilestoneProgramResponse.md
+docs/MilestoneProgress.md
+docs/MilestoneProgressResponse.md
+docs/MilestoneReward.md
 docs/Module.md
 docs/ModuleBase.md
 docs/ModulesResponse.md
@@ -90,6 +97,7 @@ src/TebexHeadless.Test/Model/ApplyCreatorCodeRequestTests.cs
 src/TebexHeadless.Test/Model/ApplyGiftCard200ResponseTests.cs
 src/TebexHeadless.Test/Model/BasketAuthResponseInnerTests.cs
 src/TebexHeadless.Test/Model/BasketLinksTests.cs
+src/TebexHeadless.Test/Model/BasketMilestoneSummaryTests.cs
 src/TebexHeadless.Test/Model/BasketPackageInBasketTests.cs
 src/TebexHeadless.Test/Model/BasketPackageTests.cs
 src/TebexHeadless.Test/Model/BasketResponseTests.cs
@@ -114,6 +122,12 @@ src/TebexHeadless.Test/Model/FeaturedPackageModuleTests.cs
 src/TebexHeadless.Test/Model/GiftCardTests.cs
 src/TebexHeadless.Test/Model/GiftcardBalanceDataTests.cs
 src/TebexHeadless.Test/Model/GiftcardBalanceModuleTests.cs
+src/TebexHeadless.Test/Model/MilestoneProgramResponseTests.cs
+src/TebexHeadless.Test/Model/MilestoneProgramTests.cs
+src/TebexHeadless.Test/Model/MilestoneProgressResponseTests.cs
+src/TebexHeadless.Test/Model/MilestoneProgressTests.cs
+src/TebexHeadless.Test/Model/MilestoneRewardTests.cs
+src/TebexHeadless.Test/Model/MilestoneTests.cs
 src/TebexHeadless.Test/Model/ModuleBaseTests.cs
 src/TebexHeadless.Test/Model/ModuleTests.cs
 src/TebexHeadless.Test/Model/ModulesResponseTests.cs
@@ -186,6 +200,7 @@ src/TebexHeadless/Model/ApplyGiftCard200Response.cs
 src/TebexHeadless/Model/Basket.cs
 src/TebexHeadless/Model/BasketAuthResponseInner.cs
 src/TebexHeadless/Model/BasketLinks.cs
+src/TebexHeadless/Model/BasketMilestoneSummary.cs
 src/TebexHeadless/Model/BasketPackage.cs
 src/TebexHeadless/Model/BasketPackageInBasket.cs
 src/TebexHeadless/Model/BasketResponse.cs
@@ -209,6 +224,12 @@ src/TebexHeadless/Model/FeaturedPackageModule.cs
 src/TebexHeadless/Model/GiftCard.cs
 src/TebexHeadless/Model/GiftcardBalanceData.cs
 src/TebexHeadless/Model/GiftcardBalanceModule.cs
+src/TebexHeadless/Model/Milestone.cs
+src/TebexHeadless/Model/MilestoneProgram.cs
+src/TebexHeadless/Model/MilestoneProgramResponse.cs
+src/TebexHeadless/Model/MilestoneProgress.cs
+src/TebexHeadless/Model/MilestoneProgressResponse.cs
+src/TebexHeadless/Model/MilestoneReward.cs
 src/TebexHeadless/Model/Module.cs
 src/TebexHeadless/Model/ModuleBase.cs
 src/TebexHeadless/Model/ModulesResponse.cs

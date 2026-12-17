@@ -3,7 +3,7 @@ Tebex Headless API
 
 The headless API is designed for implementing your own store frontend with the data of your store. You are able to call the Headless API directly from a web browser (such as within an SPA), from a backend server, or in-game GUIs.
 
-API version: 2.1.0
+API version: 2.2.0
 Contact: tebex-integrations@overwolf.com
 */
 
@@ -12,10 +12,10 @@ Contact: tebex-integrations@overwolf.com
 package TebexHeadless
 
 import (
-	"bytes"
 	"encoding/json"
-	"fmt"
 	"time"
+	"bytes"
+	"fmt"
 )
 
 // checks if the RecentPaymentEntry type satisfies the MappedNullable interface at compile time
@@ -23,15 +23,15 @@ var _ MappedNullable = &RecentPaymentEntry{}
 
 // RecentPaymentEntry struct for RecentPaymentEntry
 type RecentPaymentEntry struct {
-	Id         int32  `json:"id"`
-	Username   string `json:"username"`
+	Id int32 `json:"id"`
+	Username string `json:"username"`
 	UsernameId string `json:"username_id"`
-	AvatarUrl  string `json:"avatar_url"`
+	AvatarUrl string `json:"avatar_url"`
 	// The first package on the payment. If the payment holds more, it is suffixed, e.g. \"+ 1 more\".
-	PackageName string    `json:"package_name"`
-	CreatedAt   time.Time `json:"created_at"`
-	Price       float32   `json:"price"`
-	Currency    string    `json:"currency"`
+	PackageName string `json:"package_name"`
+	CreatedAt time.Time `json:"created_at"`
+	Price float32 `json:"price"`
+	Currency string `json:"currency"`
 }
 
 type _RecentPaymentEntry RecentPaymentEntry
@@ -254,7 +254,7 @@ func (o *RecentPaymentEntry) SetCurrency(v string) {
 }
 
 func (o RecentPaymentEntry) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -294,10 +294,10 @@ func (o *RecentPaymentEntry) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -353,3 +353,5 @@ func (v *NullableRecentPaymentEntry) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

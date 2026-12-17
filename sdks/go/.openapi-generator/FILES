@@ -16,6 +16,7 @@ docs/ApplyGiftCard200Response.md
 docs/Basket.md
 docs/BasketAuthResponseInner.md
 docs/BasketLinks.md
+docs/BasketMilestoneSummary.md
 docs/BasketPackage.md
 docs/BasketPackageInBasket.md
 docs/BasketResponse.md
@@ -41,6 +42,12 @@ docs/GiftCard.md
 docs/GiftcardBalanceData.md
 docs/GiftcardBalanceModule.md
 docs/HeadlessAPI.md
+docs/Milestone.md
+docs/MilestoneProgram.md
+docs/MilestoneProgramResponse.md
+docs/MilestoneProgress.md
+docs/MilestoneProgressResponse.md
+docs/MilestoneReward.md
 docs/Module.md
 docs/ModuleBase.md
 docs/ModulesResponse.md
@@ -96,6 +103,7 @@ model_apply_gift_card_200_response.go
 model_basket.go
 model_basket_auth_response_inner.go
 model_basket_links.go
+model_basket_milestone_summary.go
 model_basket_package.go
 model_basket_package_in_basket.go
 model_basket_response.go
@@ -119,6 +127,12 @@ model_featured_package_module.go
 model_gift_card.go
 model_giftcard_balance_data.go
 model_giftcard_balance_module.go
+model_milestone.go
+model_milestone_program.go
+model_milestone_program_response.go
+model_milestone_progress.go
+model_milestone_progress_response.go
+model_milestone_reward.go
 model_module.go
 model_module_base.go
 model_modules_response.go

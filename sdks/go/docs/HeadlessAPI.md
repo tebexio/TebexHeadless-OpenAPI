@@ -23,6 +23,8 @@ Method | HTTP request | Description
 [**GetCommunityGoals**](HeadlessAPI.md#GetCommunityGoals) | **Get** /community-goals | Get the webstore&#39;s community goals.
 [**GetCustomPages**](HeadlessAPI.md#GetCustomPages) | **Get** /pages | Get custom pages defined for the webstore.
 [**GetDynamicCategories**](HeadlessAPI.md#GetDynamicCategories) | **Get** /categories?includePackages&#x3D;1&amp;basketIdent&#x3D;{basketIdent} | Get Dynamic Categories
+[**GetMilestoneProgram**](HeadlessAPI.md#GetMilestoneProgram) | **Get** /milestones/program | Get the webstore&#39;s active Milestones program.
+[**GetMilestoneProgress**](HeadlessAPI.md#GetMilestoneProgress) | **Get** /baskets/{basketIdent}/milestones/progress | Get the basket player&#39;s Milestones progress.
 [**GetPackage**](HeadlessAPI.md#GetPackage) | **Get** /packages/{packageId} | Get package
 [**GetPackagesForBasket**](HeadlessAPI.md#GetPackagesForBasket) | **Get** /packages?basketIdent&#x3D;{basketIdent} | Get packages available for basket
 [**GetRecentPayments**](HeadlessAPI.md#GetRecentPayments) | **Get** /recent-payments | Get the webstore&#39;s recent payments.
@@ -1326,6 +1328,137 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**CategoryResponse**](CategoryResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetMilestoneProgram
+
+> MilestoneProgramResponse GetMilestoneProgram(ctx).Execute()
+
+Get the webstore's active Milestones program.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
+)
+
+func main() {
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.HeadlessAPI.GetMilestoneProgram(context.Background()).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `HeadlessAPI.GetMilestoneProgram``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetMilestoneProgram`: MilestoneProgramResponse
+	fmt.Fprintf(os.Stdout, "Response from `HeadlessAPI.GetMilestoneProgram`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetMilestoneProgramRequest struct via the builder pattern
+
+
+### Return type
+
+[**MilestoneProgramResponse**](MilestoneProgramResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetMilestoneProgress
+
+> MilestoneProgressResponse GetMilestoneProgress(ctx, basketIdent).Execute()
+
+Get the basket player's Milestones progress.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
+)
+
+func main() {
+	basketIdent := "c00244-d2ac2e77418a55b25292a6bc7a719ad9c529ba2c" // string | The basket identifier.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.HeadlessAPI.GetMilestoneProgress(context.Background(), basketIdent).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `HeadlessAPI.GetMilestoneProgress``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetMilestoneProgress`: MilestoneProgressResponse
+	fmt.Fprintf(os.Stdout, "Response from `HeadlessAPI.GetMilestoneProgress`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**basketIdent** | **string** | The basket identifier. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetMilestoneProgressRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**MilestoneProgressResponse**](MilestoneProgressResponse.md)
 
 ### Authorization
 

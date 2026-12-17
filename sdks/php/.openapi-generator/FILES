@@ -15,6 +15,7 @@ docs/Model/ApplyGiftCard200Response.md
 docs/Model/Basket.md
 docs/Model/BasketAuthResponseInner.md
 docs/Model/BasketLinks.md
+docs/Model/BasketMilestoneSummary.md
 docs/Model/BasketPackage.md
 docs/Model/BasketPackageInBasket.md
 docs/Model/BasketResponse.md
@@ -38,6 +39,12 @@ docs/Model/FeaturedPackageModule.md
 docs/Model/GiftCard.md
 docs/Model/GiftcardBalanceData.md
 docs/Model/GiftcardBalanceModule.md
+docs/Model/Milestone.md
+docs/Model/MilestoneProgram.md
+docs/Model/MilestoneProgramResponse.md
+docs/Model/MilestoneProgress.md
+docs/Model/MilestoneProgressResponse.md
+docs/Model/MilestoneReward.md
 docs/Model/Module.md
 docs/Model/ModuleBase.md
 docs/Model/ModulesResponse.md
@@ -96,6 +103,7 @@ lib/Model/ApplyGiftCard200Response.php
 lib/Model/Basket.php
 lib/Model/BasketAuthResponseInner.php
 lib/Model/BasketLinks.php
+lib/Model/BasketMilestoneSummary.php
 lib/Model/BasketPackage.php
 lib/Model/BasketPackageInBasket.php
 lib/Model/BasketResponse.php
@@ -119,6 +127,12 @@ lib/Model/FeaturedPackageModule.php
 lib/Model/GiftCard.php
 lib/Model/GiftcardBalanceData.php
 lib/Model/GiftcardBalanceModule.php
+lib/Model/Milestone.php
+lib/Model/MilestoneProgram.php
+lib/Model/MilestoneProgramResponse.php
+lib/Model/MilestoneProgress.php
+lib/Model/MilestoneProgressResponse.php
+lib/Model/MilestoneReward.php
 lib/Model/ModelInterface.php
 lib/Model/Module.php
 lib/Model/ModuleBase.php
@@ -175,6 +189,7 @@ test/Model/ApplyCreatorCodeRequestTest.php
 test/Model/ApplyGiftCard200ResponseTest.php
 test/Model/BasketAuthResponseInnerTest.php
 test/Model/BasketLinksTest.php
+test/Model/BasketMilestoneSummaryTest.php
 test/Model/BasketPackageInBasketTest.php
 test/Model/BasketPackageTest.php
 test/Model/BasketResponseTest.php
@@ -199,6 +214,12 @@ test/Model/FeaturedPackageModuleTest.php
 test/Model/GiftCardTest.php
 test/Model/GiftcardBalanceDataTest.php
 test/Model/GiftcardBalanceModuleTest.php
+test/Model/MilestoneProgramResponseTest.php
+test/Model/MilestoneProgramTest.php
+test/Model/MilestoneProgressResponseTest.php
+test/Model/MilestoneProgressTest.php
+test/Model/MilestoneRewardTest.php
+test/Model/MilestoneTest.php
 test/Model/ModuleBaseTest.php
 test/Model/ModuleTest.php
 test/Model/ModulesResponseTest.php

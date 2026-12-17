@@ -25,5 +25,6 @@ Name | Type | Description | Notes
 **packages** | [**\TebexHeadless\Model\BasketPackage[]**](BasketPackage.md) |  | [optional]
 **custom** | **object** |  | [optional]
 **links** | [**\TebexHeadless\Model\BasketLinks**](BasketLinks.md) |  | [optional]
+**milestone_summary** | [**\TebexHeadless\Model\BasketMilestoneSummary**](BasketMilestoneSummary.md) | Only returned by &#x60;getBasket&#x60;, when the basket has a player and the store has an active Milestones program. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

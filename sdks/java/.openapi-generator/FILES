@@ -15,6 +15,7 @@ docs/ApplyGiftCard200Response.md
 docs/Basket.md
 docs/BasketAuthResponseInner.md
 docs/BasketLinks.md
+docs/BasketMilestoneSummary.md
 docs/BasketPackage.md
 docs/BasketPackageInBasket.md
 docs/BasketResponse.md
@@ -40,6 +41,12 @@ docs/GiftCard.md
 docs/GiftcardBalanceData.md
 docs/GiftcardBalanceModule.md
 docs/HeadlessApi.md
+docs/Milestone.md
+docs/MilestoneProgram.md
+docs/MilestoneProgramResponse.md
+docs/MilestoneProgress.md
+docs/MilestoneProgressResponse.md
+docs/MilestoneReward.md
 docs/ModelPackage.md
 docs/Module.md
 docs/ModuleBase.md
@@ -121,6 +128,7 @@ src/main/java/org/openapitools/client/model/ApplyGiftCard200Response.java
 src/main/java/org/openapitools/client/model/Basket.java
 src/main/java/org/openapitools/client/model/BasketAuthResponseInner.java
 src/main/java/org/openapitools/client/model/BasketLinks.java
+src/main/java/org/openapitools/client/model/BasketMilestoneSummary.java
 src/main/java/org/openapitools/client/model/BasketPackage.java
 src/main/java/org/openapitools/client/model/BasketPackageInBasket.java
 src/main/java/org/openapitools/client/model/BasketResponse.java
@@ -144,6 +152,12 @@ src/main/java/org/openapitools/client/model/FeaturedPackageModule.java
 src/main/java/org/openapitools/client/model/GiftCard.java
 src/main/java/org/openapitools/client/model/GiftcardBalanceData.java
 src/main/java/org/openapitools/client/model/GiftcardBalanceModule.java
+src/main/java/org/openapitools/client/model/Milestone.java
+src/main/java/org/openapitools/client/model/MilestoneProgram.java
+src/main/java/org/openapitools/client/model/MilestoneProgramResponse.java
+src/main/java/org/openapitools/client/model/MilestoneProgress.java
+src/main/java/org/openapitools/client/model/MilestoneProgressResponse.java
+src/main/java/org/openapitools/client/model/MilestoneReward.java
 src/main/java/org/openapitools/client/model/ModelPackage.java
 src/main/java/org/openapitools/client/model/Module.java
 src/main/java/org/openapitools/client/model/ModuleBase.java
@@ -197,6 +211,7 @@ src/test/java/org/openapitools/client/model/ApplyCreatorCodeRequestTest.java
 src/test/java/org/openapitools/client/model/ApplyGiftCard200ResponseTest.java
 src/test/java/org/openapitools/client/model/BasketAuthResponseInnerTest.java
 src/test/java/org/openapitools/client/model/BasketLinksTest.java
+src/test/java/org/openapitools/client/model/BasketMilestoneSummaryTest.java
 src/test/java/org/openapitools/client/model/BasketPackageInBasketTest.java
 src/test/java/org/openapitools/client/model/BasketPackageTest.java
 src/test/java/org/openapitools/client/model/BasketResponseTest.java
@@ -221,6 +236,12 @@ src/test/java/org/openapitools/client/model/FeaturedPackageModuleTest.java
 src/test/java/org/openapitools/client/model/GiftCardTest.java
 src/test/java/org/openapitools/client/model/GiftcardBalanceDataTest.java
 src/test/java/org/openapitools/client/model/GiftcardBalanceModuleTest.java
+src/test/java/org/openapitools/client/model/MilestoneProgramResponseTest.java
+src/test/java/org/openapitools/client/model/MilestoneProgramTest.java
+src/test/java/org/openapitools/client/model/MilestoneProgressResponseTest.java
+src/test/java/org/openapitools/client/model/MilestoneProgressTest.java
+src/test/java/org/openapitools/client/model/MilestoneRewardTest.java
+src/test/java/org/openapitools/client/model/MilestoneTest.java
 src/test/java/org/openapitools/client/model/ModelPackageTest.java
 src/test/java/org/openapitools/client/model/ModuleBaseTest.java
 src/test/java/org/openapitools/client/model/ModuleTest.java

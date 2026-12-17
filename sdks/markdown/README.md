@@ -29,6 +29,8 @@ All URIs are relative to *https://headless.tebex.io/api/accounts/YOUR_PUBLIC_TOK
 *HeadlessApi* | [**getCommunityGoals**](Apis/HeadlessApi.md#getcommunitygoals) | **GET** /community-goals | Get the webstore's community goals. |
 *HeadlessApi* | [**getCustomPages**](Apis/HeadlessApi.md#getcustompages) | **GET** /pages | Get custom pages defined for the webstore. |
 *HeadlessApi* | [**getDynamicCategories**](Apis/HeadlessApi.md#getdynamiccategories) | **GET** /categories?includePackages&#x3D;1&amp;basketIdent&#x3D;{basketIdent} | Get Dynamic Categories |
+*HeadlessApi* | [**getMilestoneProgram**](Apis/HeadlessApi.md#getmilestoneprogram) | **GET** /milestones/program | Get the webstore's active Milestones program. |
+*HeadlessApi* | [**getMilestoneProgress**](Apis/HeadlessApi.md#getmilestoneprogress) | **GET** /baskets/{basketIdent}/milestones/progress | Get the basket player's Milestones progress. |
 *HeadlessApi* | [**getPackage**](Apis/HeadlessApi.md#getpackage) | **GET** /packages/{packageId} | Get package |
 *HeadlessApi* | [**getPackagesForBasket**](Apis/HeadlessApi.md#getpackagesforbasket) | **GET** /packages?basketIdent&#x3D;{basketIdent} | Get packages available for basket |
 *HeadlessApi* | [**getRecentPayments**](Apis/HeadlessApi.md#getrecentpayments) | **GET** /recent-payments | Get the webstore's recent payments. |
@@ -50,6 +52,7 @@ All URIs are relative to *https://headless.tebex.io/api/accounts/YOUR_PUBLIC_TOK
  - [Basket](./Models/Basket.md)
  - [BasketAuthResponse_inner](./Models/BasketAuthResponse_inner.md)
  - [BasketLinks](./Models/BasketLinks.md)
+ - [BasketMilestoneSummary](./Models/BasketMilestoneSummary.md)
  - [BasketPackage](./Models/BasketPackage.md)
  - [BasketPackage_in_basket](./Models/BasketPackage_in_basket.md)
  - [BasketResponse](./Models/BasketResponse.md)
@@ -72,6 +75,12 @@ All URIs are relative to *https://headless.tebex.io/api/accounts/YOUR_PUBLIC_TOK
  - [GiftCard](./Models/GiftCard.md)
  - [GiftcardBalanceData](./Models/GiftcardBalanceData.md)
  - [GiftcardBalanceModule](./Models/GiftcardBalanceModule.md)
+ - [Milestone](./Models/Milestone.md)
+ - [MilestoneProgram](./Models/MilestoneProgram.md)
+ - [MilestoneProgramResponse](./Models/MilestoneProgramResponse.md)
+ - [MilestoneProgress](./Models/MilestoneProgress.md)
+ - [MilestoneProgressResponse](./Models/MilestoneProgressResponse.md)
+ - [MilestoneReward](./Models/MilestoneReward.md)
  - [Module](./Models/Module.md)
  - [ModuleBase](./Models/ModuleBase.md)
  - [ModulesResponse](./Models/ModulesResponse.md)

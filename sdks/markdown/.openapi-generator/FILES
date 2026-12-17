@@ -3,6 +3,7 @@ Models/ApplyCouponRequest.md
 Models/Basket.md
 Models/BasketAuthResponse_inner.md
 Models/BasketLinks.md
+Models/BasketMilestoneSummary.md
 Models/BasketPackage.md
 Models/BasketPackage_in_basket.md
 Models/BasketResponse.md
@@ -25,6 +26,12 @@ Models/FeaturedPackageModule.md
 Models/GiftCard.md
 Models/GiftcardBalanceData.md
 Models/GiftcardBalanceModule.md
+Models/Milestone.md
+Models/MilestoneProgram.md
+Models/MilestoneProgramResponse.md
+Models/MilestoneProgress.md
+Models/MilestoneProgressResponse.md
+Models/MilestoneReward.md
 Models/Module.md
 Models/ModuleBase.md
 Models/ModulesResponse.md

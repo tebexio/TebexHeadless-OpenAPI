@@ -4,6 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Username** | Pointer to **string** | The username of the player the basket is being created for. | [optional] 
+**UsernameId** | Pointer to **string** | The platform ID of the player the basket is being created for. Requires basic authentication (private key). | [optional] 
+**Email** | Pointer to **string** | The email address to associate with the basket. | [optional] 
+**EmailImmutable** | Pointer to **bool** | If true, the user will not be able to change the email address during checkout. | [optional] 
+**IpAddress** | Pointer to **string** | The IP address of the user the basket is being created for. Must be a valid IPv4 or IPv6 address. Requires basic authentication (private key). | [optional] 
 **CompleteUrl** | Pointer to **string** | A URL the user can return to when checkout is completed. | [optional] 
 **CancelUrl** | Pointer to **string** | A URL the user can return to when cancelling checkout. | [optional] 
 **Custom** | Pointer to **map[string]interface{}** | Custom data you wish to associate with the basket. This data will be included with webhook responses and GET requests associated with the Basket. | [optional] 
@@ -27,6 +32,131 @@ will change when the set of required properties is changed
 NewCreateBasketRequestWithDefaults instantiates a new CreateBasketRequest object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetUsername
+
+`func (o *CreateBasketRequest) GetUsername() string`
+
+GetUsername returns the Username field if non-nil, zero value otherwise.
+
+### GetUsernameOk
+
+`func (o *CreateBasketRequest) GetUsernameOk() (*string, bool)`
+
+GetUsernameOk returns a tuple with the Username field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUsername
+
+`func (o *CreateBasketRequest) SetUsername(v string)`
+
+SetUsername sets Username field to given value.
+
+### HasUsername
+
+`func (o *CreateBasketRequest) HasUsername() bool`
+
+HasUsername returns a boolean if a field has been set.
+
+### GetUsernameId
+
+`func (o *CreateBasketRequest) GetUsernameId() string`
+
+GetUsernameId returns the UsernameId field if non-nil, zero value otherwise.
+
+### GetUsernameIdOk
+
+`func (o *CreateBasketRequest) GetUsernameIdOk() (*string, bool)`
+
+GetUsernameIdOk returns a tuple with the UsernameId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUsernameId
+
+`func (o *CreateBasketRequest) SetUsernameId(v string)`
+
+SetUsernameId sets UsernameId field to given value.
+
+### HasUsernameId
+
+`func (o *CreateBasketRequest) HasUsernameId() bool`
+
+HasUsernameId returns a boolean if a field has been set.
+
+### GetEmail
+
+`func (o *CreateBasketRequest) GetEmail() string`
+
+GetEmail returns the Email field if non-nil, zero value otherwise.
+
+### GetEmailOk
+
+`func (o *CreateBasketRequest) GetEmailOk() (*string, bool)`
+
+GetEmailOk returns a tuple with the Email field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEmail
+
+`func (o *CreateBasketRequest) SetEmail(v string)`
+
+SetEmail sets Email field to given value.
+
+### HasEmail
+
+`func (o *CreateBasketRequest) HasEmail() bool`
+
+HasEmail returns a boolean if a field has been set.
+
+### GetEmailImmutable
+
+`func (o *CreateBasketRequest) GetEmailImmutable() bool`
+
+GetEmailImmutable returns the EmailImmutable field if non-nil, zero value otherwise.
+
+### GetEmailImmutableOk
+
+`func (o *CreateBasketRequest) GetEmailImmutableOk() (*bool, bool)`
+
+GetEmailImmutableOk returns a tuple with the EmailImmutable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEmailImmutable
+
+`func (o *CreateBasketRequest) SetEmailImmutable(v bool)`
+
+SetEmailImmutable sets EmailImmutable field to given value.
+
+### HasEmailImmutable
+
+`func (o *CreateBasketRequest) HasEmailImmutable() bool`
+
+HasEmailImmutable returns a boolean if a field has been set.
+
+### GetIpAddress
+
+`func (o *CreateBasketRequest) GetIpAddress() string`
+
+GetIpAddress returns the IpAddress field if non-nil, zero value otherwise.
+
+### GetIpAddressOk
+
+`func (o *CreateBasketRequest) GetIpAddressOk() (*string, bool)`
+
+GetIpAddressOk returns a tuple with the IpAddress field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIpAddress
+
+`func (o *CreateBasketRequest) SetIpAddress(v string)`
+
+SetIpAddress sets IpAddress field to given value.
+
+### HasIpAddress
+
+`func (o *CreateBasketRequest) HasIpAddress() bool`
+
+HasIpAddress returns a boolean if a field has been set.
 
 ### GetCompleteUrl
 

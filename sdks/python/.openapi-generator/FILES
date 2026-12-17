@@ -22,6 +22,7 @@ TebexHeadless/models/apply_gift_card200_response.py
 TebexHeadless/models/basket.py
 TebexHeadless/models/basket_auth_response_inner.py
 TebexHeadless/models/basket_links.py
+TebexHeadless/models/basket_milestone_summary.py
 TebexHeadless/models/basket_package.py
 TebexHeadless/models/basket_package_in_basket.py
 TebexHeadless/models/basket_response.py
@@ -45,6 +46,12 @@ TebexHeadless/models/featured_package_module.py
 TebexHeadless/models/gift_card.py
 TebexHeadless/models/giftcard_balance_data.py
 TebexHeadless/models/giftcard_balance_module.py
+TebexHeadless/models/milestone.py
+TebexHeadless/models/milestone_program.py
+TebexHeadless/models/milestone_program_response.py
+TebexHeadless/models/milestone_progress.py
+TebexHeadless/models/milestone_progress_response.py
+TebexHeadless/models/milestone_reward.py
 TebexHeadless/models/module.py
 TebexHeadless/models/module_base.py
 TebexHeadless/models/modules_response.py
@@ -99,6 +106,7 @@ docs/ApplyGiftCard200Response.md
 docs/Basket.md
 docs/BasketAuthResponseInner.md
 docs/BasketLinks.md
+docs/BasketMilestoneSummary.md
 docs/BasketPackage.md
 docs/BasketPackageInBasket.md
 docs/BasketResponse.md
@@ -124,6 +132,12 @@ docs/GiftCard.md
 docs/GiftcardBalanceData.md
 docs/GiftcardBalanceModule.md
 docs/HeadlessApi.md
+docs/Milestone.md
+docs/MilestoneProgram.md
+docs/MilestoneProgramResponse.md
+docs/MilestoneProgress.md
+docs/MilestoneProgressResponse.md
+docs/MilestoneReward.md
 docs/Module.md
 docs/ModuleBase.md
 docs/ModulesResponse.md
@@ -183,6 +197,7 @@ test/test_apply_gift_card200_response.py
 test/test_basket.py
 test/test_basket_auth_response_inner.py
 test/test_basket_links.py
+test/test_basket_milestone_summary.py
 test/test_basket_package.py
 test/test_basket_package_in_basket.py
 test/test_basket_response.py
@@ -208,6 +223,12 @@ test/test_gift_card.py
 test/test_giftcard_balance_data.py
 test/test_giftcard_balance_module.py
 test/test_headless_api.py
+test/test_milestone.py
+test/test_milestone_program.py
+test/test_milestone_program_response.py
+test/test_milestone_progress.py
+test/test_milestone_progress_response.py
+test/test_milestone_reward.py
 test/test_module.py
 test/test_module_base.py
 test/test_modules_response.py

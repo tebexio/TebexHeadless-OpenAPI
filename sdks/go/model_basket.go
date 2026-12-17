@@ -3,7 +3,7 @@ Tebex Headless API
 
 The headless API is designed for implementing your own store frontend with the data of your store. You are able to call the Headless API directly from a web browser (such as within an SPA), from a backend server, or in-game GUIs.
 
-API version: 2.1.0
+API version: 2.2.0
 Contact: tebex-integrations@overwolf.com
 */
 
@@ -20,30 +20,32 @@ var _ MappedNullable = &Basket{}
 
 // Basket struct for Basket
 type Basket struct {
-	Id        *string    `json:"id,omitempty"`
-	Ident     *string    `json:"ident,omitempty"`
-	Complete  *bool      `json:"complete,omitempty"`
-	Email     *string    `json:"email,omitempty"`
-	Username  *string    `json:"username,omitempty"`
-	Coupons   []Coupon   `json:"coupons,omitempty"`
+	Id *string `json:"id,omitempty"`
+	Ident *string `json:"ident,omitempty"`
+	Complete *bool `json:"complete,omitempty"`
+	Email *string `json:"email,omitempty"`
+	Username *string `json:"username,omitempty"`
+	Coupons []Coupon `json:"coupons,omitempty"`
 	Giftcards []GiftCard `json:"giftcards,omitempty"`
 	// The creator code is used to share a percentage of the payment with another party. See more about creator codes at https://docs.tebex.io/creators/tebex-control-panel/engagement/creator-codes
-	CreatorCode          *string `json:"creator_code,omitempty"`
-	CancelUrl            *string `json:"cancel_url,omitempty"`
-	CompleteUrl          *string `json:"complete_url,omitempty"`
-	CompleteAutoRedirect *bool   `json:"complete_auto_redirect,omitempty"`
+	CreatorCode *string `json:"creator_code,omitempty"`
+	CancelUrl *string `json:"cancel_url,omitempty"`
+	CompleteUrl *string `json:"complete_url,omitempty"`
+	CompleteAutoRedirect *bool `json:"complete_auto_redirect,omitempty"`
 	// A two-character country code
-	Country    *string  `json:"country,omitempty"`
-	Ip         *string  `json:"ip,omitempty"`
-	UsernameId *int32   `json:"username_id,omitempty"`
-	BasePrice  *float32 `json:"base_price,omitempty"`
-	SalesTax   *float32 `json:"sales_tax,omitempty"`
+	Country *string `json:"country,omitempty"`
+	Ip *string `json:"ip,omitempty"`
+	UsernameId *int32 `json:"username_id,omitempty"`
+	BasePrice *float32 `json:"base_price,omitempty"`
+	SalesTax *float32 `json:"sales_tax,omitempty"`
 	TotalPrice *float32 `json:"total_price,omitempty"`
 	// A 3 character currency code
-	Currency *string                `json:"currency,omitempty"`
-	Packages []BasketPackage        `json:"packages,omitempty"`
-	Custom   map[string]interface{} `json:"custom,omitempty"`
-	Links    *BasketLinks           `json:"links,omitempty"`
+	Currency *string `json:"currency,omitempty"`
+	Packages []BasketPackage `json:"packages,omitempty"`
+	Custom map[string]interface{} `json:"custom,omitempty"`
+	Links *BasketLinks `json:"links,omitempty"`
+	// Only returned by `getBasket`, when the basket has a player and the store has an active Milestones program.
+	MilestoneSummary *BasketMilestoneSummary `json:"milestone_summary,omitempty"`
 }
 
 // NewBasket instantiates a new Basket object
@@ -735,8 +737,40 @@ func (o *Basket) SetLinks(v BasketLinks) {
 	o.Links = &v
 }
 
+// GetMilestoneSummary returns the MilestoneSummary field value if set, zero value otherwise.
+func (o *Basket) GetMilestoneSummary() BasketMilestoneSummary {
+	if o == nil || IsNil(o.MilestoneSummary) {
+		var ret BasketMilestoneSummary
+		return ret
+	}
+	return *o.MilestoneSummary
+}
+
+// GetMilestoneSummaryOk returns a tuple with the MilestoneSummary field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Basket) GetMilestoneSummaryOk() (*BasketMilestoneSummary, bool) {
+	if o == nil || IsNil(o.MilestoneSummary) {
+		return nil, false
+	}
+	return o.MilestoneSummary, true
+}
+
+// HasMilestoneSummary returns a boolean if a field has been set.
+func (o *Basket) HasMilestoneSummary() bool {
+	if o != nil && !IsNil(o.MilestoneSummary) {
+		return true
+	}
+
+	return false
+}
+
+// SetMilestoneSummary gets a reference to the given BasketMilestoneSummary and assigns it to the MilestoneSummary field.
+func (o *Basket) SetMilestoneSummary(v BasketMilestoneSummary) {
+	o.MilestoneSummary = &v
+}
+
 func (o Basket) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -808,6 +842,9 @@ func (o Basket) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Links) {
 		toSerialize["links"] = o.Links
 	}
+	if !IsNil(o.MilestoneSummary) {
+		toSerialize["milestone_summary"] = o.MilestoneSummary
+	}
 	return toSerialize, nil
 }
 
@@ -846,3 +883,5 @@ func (v *NullableBasket) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+
